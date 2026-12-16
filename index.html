@@ -12,8 +12,37 @@
 <main id="top" class="wrap">
 <section class="hero"><p class="eyebrow">INDEPENDENT RESEARCH / ENGINEERING</p><h1>Craig McDaniel</h1><p class="subtitle">Cybersecurity. Infrastructure.<br>Applied AI.</p><p class="intro">IT professional, software developer and independent researcher exploring how open-source software, commodity hardware and reproducible engineering can make sophisticated analytical capabilities accessible to individuals and small teams.</p><a class="button" href="#projects">Explore projects ↓</a></section>
 <section class="featured" aria-labelledby="feature-title"><div><p class="eyebrow">FEATURED RESEARCH / OSIRIS</p><h2 id="feature-title">From 37,858 packets to two original frames.</h2><p>Trace a single HTTP transaction from aggregate network activity back to its original Wireshark packet evidence.</p><div class="stats"><div><strong>37,858</strong><small>Packets in capture</small></div><div><strong>12.017 ms</strong><small>Verified transaction</small></div><div><strong>2</strong><small>Original frames</small></div></div><a href="https://github.com/craigmcdaniel/PCAP-Analytics#from-37858-packets-to-two-original-frames">Read the investigation ↗</a></div><figure><img loading="lazy" src="https://raw.githubusercontent.com/craigmcdaniel/PCAP-Analytics/8a7caff977e8701da440bf067ec0c4c2199b071b/docs/screenshots/08-wireshark-verification.png" alt="Redacted Wireshark screenshot showing verified request and response frames"><figcaption>Published packet-level verification evidence.</figcaption></figure></section>
+<section id="serenity" class="featured" aria-labelledby="serenity-title" style="margin-top:24px">
+  <div>
+    <p class="eyebrow">FEATURED RESEARCH / SERENITY</p>
+    <h2 id="serenity-title">The first and last step in analytical investigation.</h2>
+    <p>Serenity is the entry point for importing, selecting and validating telemetry, and the presentation layer for exploring analytical results and reporting. Osiris remains the independent processing engine.</p>
+    <p class="status">Functional interface prototype · Real telemetry demonstrated</p>
+    <p>The explorer demonstrates time-range selection, host and field filtering, telemetry visualization and preparation for OpenSearch. Local and AWS deployment paths are planned; full end-to-end integration remains a research objective.</p>
+  </div>
+  <figure>
+    <div style="display:grid;gap:8px;text-align:center">
+      <div style="border:1px solid var(--line);padding:12px;border-radius:8px"><strong>SERENITY</strong><br><small>Import · Select · Validate</small></div>
+      <div aria-hidden="true">↓</div>
+      <div style="border:1px solid var(--line);padding:12px;border-radius:8px"><strong>OSIRIS</strong><br><small>Process · Analyze · Preserve provenance</small></div>
+      <div aria-hidden="true">↓</div>
+      <div style="border:1px solid var(--line);padding:12px;border-radius:8px"><strong>OpenSearch</strong><br><small>Index · Search · Aggregate</small></div>
+      <div aria-hidden="true">↓</div>
+      <div style="border:1px solid var(--accent);padding:12px;border-radius:8px"><strong>SERENITY</strong><br><small>Explore · Visualize · Report</small></div>
+    </div>
+    <figcaption>Target architecture — integration in development.</figcaption>
+  </figure>
+</section>
 <section id="projects"><p class="eyebrow">SELECTED WORK</p><h2>Research &amp; projects</h2><div class="grid">
 <article><p class="tag">NETWORK INTELLIGENCE</p><h3>OSIRIS — PCAP Analytics</h3><p>Containerized packet processing and multi-resolution investigation, with deterministic exports and original frame provenance.</p><p class="status">Validated research proof of concept</p><p class="stack">Python · TShark · DuckDB · Grafana · Elasticsearch · Kibana</p><a href="https://github.com/craigmcdaniel/PCAP-Analytics">Source &amp; evidence ↗</a></article>
+<article>
+  <p class="tag">DATA EXPLORATION / ANALYTICAL ORCHESTRATION</p>
+  <h3>SERENITY — Telemetry &amp; Analytics Explorer</h3>
+  <p>Unified entry point and reporting interface for on-demand analytical workflows, designed to complement Osiris.</p>
+  <p class="status">Functional interface prototype · Real telemetry demonstrated</p>
+  <p class="stack">Prometheus · OpenSearch · AWS · Docker · Time-series analytics</p>
+  <a href="#serenity">Architecture &amp; research status ↑</a>
+</article>
 <article><p class="tag">KNOWLEDGE CONTINUITY</p><h3>DERP — Rememory Protocol</h3><p>Evidence-linked technical knowledge, versioned research notes and reproducible handoffs across AI sessions.</p><p class="status">Public demonstration</p><p class="stack">Markdown · Obsidian · Git · Python</p><a href="https://github.com/craigmcdaniel/Derived-Entropic-Rememory-Protocol">Source &amp; methodology ↗</a></article>
 <article><p class="tag">MACHINE VISION</p><h3>NYAAI-DOYA — YOLO26</h3><p>Experimental ONNX output-channel selection and integration with surveillance inference systems. Selected class outputs retain the original model output.</p><p class="status">Experimental beta</p><p class="stack">YOLO26 · ONNX · DirectML · Blue Iris · CodeProject.AI</p><a href="https://github.com/craigmcdaniel/YOLO26-Surveillance">Source &amp; limitations ↗</a></article>
 <article><p class="tag">OBSERVABILITY</p><h3>THOTH Weather</h3><p>Reusable containerized observability appliance with live weather as a reference workload.</p><p class="status">Research appliance</p><p class="stack">Python · Docker Compose · Prometheus · Grafana · NWS API</p><a href="https://github.com/craigmcdaniel/weather">Explore repository ↗</a></article>

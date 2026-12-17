@@ -56,14 +56,21 @@
 </section>
 <section id="styx" class="featured" aria-labelledby="styx-title" style="margin-top:24px">
   <div style="grid-column:1 / -1;min-width:0">
-    <p class="eyebrow">RESEARCH IN DEVELOPMENT / STYX 1.4.5</p>
+    <p class="eyebrow">RESEARCH IN DEVELOPMENT / STYX 1.5.3</p>
     <h2 id="styx-title">STYX &mdash; Cross-Domain Operations Workbench</h2>
     <p><strong>Independent systems. Common interface. Coordinated capabilities.</strong></p>
     <h3>Beyond the MCP server</h3>
-    <p>It's easy to spin up an MCP server. But then what? STYX explores how independently developed capabilities can become discoverable and usable through a common interface for human and AI operators.</p>
+    <p>It's easy to spin up an MCP server. But then what? STYX is an AI-optional MCP development, education and orchestration workbench for discovering, authorizing and coordinating independently developed capabilities. Discover broadly. Execute narrowly.</p>
     <p>STYX now implements provider registration, reusable stdio and Streamable HTTP MCP connections, OAuth-based remote discovery, searchable capabilities, schema-generated parameter controls and restricted invocation. Registration, discovery and authentication do not grant execution permission. The workbench also retains simulated jobs, resource monitoring, snapshot exploration and browser-based DuckDB analytics.</p>
     <p class="status">1.4.5-rc.2 &middot; 42 automated tests passed &middot; staged, offline and public-simulation browser acceptance passed</p>
-    <p>Local research has demonstrated independent Python MCP invocation and OAuth-authenticated discovery of 36 Desktop Commander capabilities. Remote execution remains disabled. The optional metadata-only execution journal supports provenance without retaining arguments or raw results. Multi-step orchestration is the next research milestone, not a completed feature.</p>
+    <p>Local research has demonstrated independent Python MCP invocation and OAuth-authenticated discovery of 36 Desktop Commander capabilities. Remote execution remains disabled. The metadata-only execution journal supports provenance without retaining arguments or raw results.</p>
+    <h3>Orchestration research</h3>
+    <p class="status">Development 1.5.3 &middot; 158 automated tests passed &middot; independent regression rerun passed</p>
+    <p>Versioned workflow contracts, deterministic planning, sequential synthetic execution, cancellation, idempotency and correlated execution provenance have passed independent engineering review through 1.5.2. Structured result mapping is implemented in 1.5.3 and remains under independent review. Real Python MCP and native DuckDB are included in regression testing. Live workflow execution is not enabled.</p>
+    <h3>Do you have an MCP server yet?</h3>
+    <p>The proposed first-launch experience will let operators explore simulation, connect a supported MCP server, or follow guided instructions to create their first local server. The goal is independent local operation without an AI subscription, API key or access to the developer's infrastructure.</p>
+    <p>Next milestones: restricted live orchestration with indeterminate-invocation reconciliation, workflow management, Dagu lifecycle integration, and clean-room onboarding acceptance for the proposed 2.0 release.</p>
+    <p><strong>The interactive demonstration below remains on the verified 1.4.5 RC.2 build.</strong></p>
     <p class="eyebrow">INTERACTIVE DEMONSTRATION / STYX</p>
     <p>Start in Providers. Select Python Example, try <code>add</code> with 19 and 23, or run <code>system_status</code>. Explore capability schemas and the optional Advanced journal. The public demonstration uses fictional providers and synthetic data only; it cannot connect to live infrastructure, execute remote tools or download the private deployment kit.</p>
     <a class="button" href="styx-demo/" target="_blank" rel="noopener noreferrer">Launch STYX demonstration &#8599;</a>

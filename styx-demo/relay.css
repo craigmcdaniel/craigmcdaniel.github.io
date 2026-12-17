@@ -26,7 +26,7 @@
   --cool: #9ca7b7;
   --dim: #8995a5;
   --white: #f2f5fb;
-  --hot: #ff8045;
+  --hot: #52e396;
   --green: #49daaa;
   --red: #ff7278;
   --yellow: #f7ba61;
@@ -85,7 +85,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #ff9b63;
+  outline: 2px solid #73ecaa;
   outline-offset: -2px;
 }
 button:active:not(:disabled) {
@@ -220,9 +220,9 @@ nav svg,
   gap: 7px;
 }
 .mode {
-  color: #ffaf72;
+  color: #73ecaa;
   background: #281e19;
-  border: 1px solid #573725;
+  border: 1px solid #235a42;
   font-size: 0.86rem;
   border-radius: 24px;
   padding: 6px 12px;
@@ -230,7 +230,7 @@ nav svg,
   white-space: nowrap;
 }
 .mode:hover {
-  background: #35231b;
+  background: #102d22;
 }
 .mode svg {
   width: 16px;
@@ -295,7 +295,7 @@ nav svg,
   padding: 0 var(--p);
   justify-content: space-between;
   background: linear-gradient(120deg, #15191f, #11151b);
-  --c: #ff8045;
+  --c: #52e396;
 }
 .metric .label {
   font-size: var(--size);
@@ -395,8 +395,8 @@ nav svg,
   background: #212832;
 }
 #filters button[aria-pressed='true'] {
-  background: #4c3020;
-  color: #ff9c6b;
+  background: #144831;
+  color: #73ecaa;
 }
 #joblist {
   display: flex;
@@ -423,11 +423,11 @@ nav svg,
   background: #191f27;
 }
 .job[aria-pressed='true'] {
-  border-color: #994c2c;
-  background: linear-gradient(100deg, #35231e, #241d1b);
+  border-color: #298558;
+  background: linear-gradient(100deg, #123e2c, #12261e);
 }
 .job[aria-pressed='true'] .jobname {
-  color: #ff9867;
+  color: #73ecaa;
 }
 .tile {
   background: color-mix(in srgb, var(--c) 12%, transparent);
@@ -605,13 +605,13 @@ input:not([type='checkbox']):not([type='range']) {
   background: var(--hot);
   color: #23130b;
   font-weight: 700;
-  border-color: #ff935a;
+  border-color: #73ecaa;
 }
 .primary:hover:not(:disabled),
 .smallbutton.primary:hover:not(:disabled) {
   color: #1b100a;
-  background: #ff965c;
-  border-color: #ff9a62;
+  background: #73ecaa;
+  border-color: #73ecaa;
 }
 .stop:not(:disabled) {
   background: #3c2026;
@@ -728,7 +728,7 @@ input:not([type='checkbox']):not([type='range']) {
   width: 100%;
   justify-content: space-between;
   min-height: 32px;
-  color: #ffc299;
+  color: #a6f7c9;
 }
 #progress .track {
   width: 100%;
@@ -2254,7 +2254,7 @@ td:first-child {
   font-family: var(--mono);
 }
 .demoTag {
-  color: #ffae7d;
+  color: #73ecaa;
 }
 .timebar {
   margin: -5px 0 17px;
@@ -2783,7 +2783,7 @@ button.resource {
 #shortcuts,#telemetry,#openMonitor,#shortcuts button,#actionList button{display:flex;align-items:center;gap:8px}
 #shortcuts{padding:10px 0 5px;overflow:auto;flex:none}
 #shortcuts button,#telemetry>button{flex:none;font:500 12px Inter;color:#c5cedb;border:1px solid #313a46;border-radius:7px;padding:6px 11px;background:#181e27;white-space:nowrap}
-#shortcuts #palette{color:var(--hot);border-color:#67432f;background:#2a1d18}
+#shortcuts #palette{color:var(--hot);border-color:#236542;background:#0e2b1e}
 #palette svg,#openMonitor svg{width:15px;height:15px}
 #targetName{font:12px DM;color:var(--cool);margin-left:auto;white-space:nowrap}
 #findAction{width:100%;background:var(--bg);color:white;border:1px solid var(--line);padding:12px;border-radius:8px}
@@ -2805,6 +2805,14 @@ button.resource {
 @media(max-width:480px){nav button{font-size:12px;padding-inline:0}nav{gap:7px}#shortcuts button{padding-inline:8px}}
 @media(min-width:801px){#work{min-height:calc(473px + var(--dock) + var(--gap) * 4.18)}#work:has(#metrics[hidden]){min-height:calc(458px + var(--dock) + var(--gap) * 4.18)}}
 #dockSlot .dock.collapsed:not(.expanded){height:auto}
-
-/* Public evidence explorer */
-#ops,#sourcesNav,#settings,#wallExit,#newRead,#import,#file,#loadRecord,#getReader,#openPair,#monitorAction,#setupReader{display:none!important}
+/* STYX shares Relay's navigation and panel geometry. */
+:root{--hot:#52e396;--green:#5ce5a6;--bg:#090f10;--panel:#121a1c;--line:#283637}
+.providerBar{display:flex;gap:16px;align-items:center;padding:17px 0;flex-wrap:wrap}
+#providerMode{font-size:.91rem;color:#a8cabb}
+#providerDownload{margin-left:auto}
+@media(max-width:1560px){.product,.identity .separator{display:none}nav{gap:18px}}
+@media(max-width:1310px){nav svg{display:none}.headerwrap{gap:12px}nav{gap:15px}}
+@media(min-width:801px) and (max-width:1080px){.clock,.utilities .separator{display:none}nav button{font-size:.86rem}nav{gap:10px}.identity h1{font-size:1.4rem}.mode{font-size:.8rem}}
+@media(max-width:800px){nav{justify-content:space-between;gap:10px;overflow-x:auto;max-width:100%}nav button{flex:none}.providerBar{gap:6px}#providerMode{order:3;width:100%}}
+@media(max-width:440px){nav{gap:9px}nav button{font-size:.78rem}.providerBar h2{font-size:1rem}}
+#providerHost{display:block;min-width:0}#localRegistry{text-decoration:none}

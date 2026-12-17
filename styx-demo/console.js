@@ -86,7 +86,7 @@ function clock() {
     .find((p) => p.type === 'timeZoneName').value;
 }
 const resources = [
-  ['cpu', 'CPU usage', '#ff884d', 32, 19, '%'],
+  ['cpu', 'CPU usage', '#52e396', 32, 19, '%'],
   ['memory', 'Memory', '#ab90ff', 14.6, 3.5, 'GB'],
   ['gpu', 'GPU usage', '#50dcb0', 46, 31, '%'],
   ['network', 'Network', '#5eafff', 83, 56, 'Mbps'],
@@ -115,7 +115,7 @@ function demoMetrics() {
       const points = waves[i].map((n, k) => [k * 3.6 + 2, 37 - 28 * n]);
       const [x, y] = points.at(-1),
         d = 'M' + points.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' L');
-      return `<div class="metric" style="--c:${color}" title="Simulated INFINITY · ${name}"><div><div class="label">${icon(key)}${name}</div><strong>${(base + amp * waves[i].at(-1)).toFixed(i === 1 ? 1 : 0)}<span>${unit}</span></strong><small class="metricFlag demoTag">Simulated · INFINITY</small></div>
+      return `<div class="metric" style="--c:${color}" title="Simulated DEMO-A · ${name}"><div><div class="label">${icon(key)}${name}</div><strong>${(base + amp * waves[i].at(-1)).toFixed(i === 1 ? 1 : 0)}<span>${unit}</span></strong><small class="metricFlag demoTag">Simulated · DEMO-A</small></div>
  <svg class="spark" viewBox="0 0 196 74" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="f${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".36"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${x} 74 H2Z" fill="url(#f${i})"/><path d="${d}" stroke="${color}" fill="none" stroke-linejoin="round" stroke-width="1.9" vector-effect="non-scaling-stroke"/><circle cx="${x}" cy="${y}" r="7.5" fill="${color}" opacity=".15"/><circle cx="${x}" cy="${y}" r="3.6" fill="${color}"/></svg></div>`;
     })
     .join('');
@@ -240,7 +240,7 @@ function workflow() {
     $('start').disabled = on;
     $('stop').disabled = !on || r.status === 'Stopping';
     $('configure').disabled = on;
-    const colors = ['#ff874c', '#74b5ff', '#b59aff', '#4ed6c0', '#88b2ff'];
+    const colors = ['#73ecaa', '#74b5ff', '#b59aff', '#4ed6c0', '#88b2ff'];
     $('pipeline').innerHTML = steps(j)
       .map(
         ([k, n], i) =>
@@ -571,7 +571,8 @@ function runCommand(value) {
     .replace(/^get info\b/i, 'info')
     .split(/\s+/);
   const j = args.length ? Relay.find(args.join(' ')) : current;
-  write('relay ❯ ' + raw, 'orange');
+  write('styx ❯ ' + raw, 'orange');
+  if (verb === 'providers') return navigate('providersNav');
   if (verb === 'commands') return openCommands();
   if (verb === 'monitor') return navigate('monitorNav');
   if (verb === 'clear') {
@@ -581,7 +582,7 @@ function runCommand(value) {
   if (verb === 'help') {
     expand(true);
     return write(
-      'commands  ·  jobs  ·  monitor  ·  sources  ·  connect  ·  explore  ·  clear\nuse <job>  ·  status [job]  ·  get info [job]  ·  configure [job]\nstart [job]  ·  stop [job]  ·  logs [job]  ·  history [job]  ·  preview [job]\nOmit the job to use the selection. Only simulated commands are available.',
+      'commands  ·  providers  ·  jobs  ·  monitor  ·  sources  ·  connect  ·  explore  ·  clear\nuse <job>  ·  status [job]  ·  get info [job]  ·  configure [job]\nstart [job]  ·  stop [job]  ·  logs [job]  ·  history [job]  ·  preview [job]\nOmit the job to use the selection. Only simulated commands are available.',
     );
   }
   if (verb === 'jobs') {
@@ -739,6 +740,16 @@ document.onfullscreenchange = () =>
   );
 function navigate(id, data) {
   expand(false);
+  const providersOpen=id==='providersNav';
+  $('providersNav').setAttribute('aria-pressed',providersOpen);
+  $('providerView').hidden=!providersOpen;
+  if(providersOpen){
+    const local=false;
+    modeBadge('Simulation');
+    $('providerMode').textContent=local?'Sample catalog below · Live registry opens separately':'Public simulation · No live MCP connection';
+    $('localRegistry').hidden=!local;
+    mountProviderDemo($('providerHost'));
+  }
   $('ops').setAttribute('aria-pressed', id === 'ops');
   $('monitorNav').setAttribute('aria-pressed', id === 'monitorNav');
   $('monitor').hidden = id !== 'monitorNav';
@@ -757,13 +768,15 @@ function navigate(id, data) {
   else if (id === 'ops') refresh();
   window.scrollTo(0, 0);
 }
+$('providerDownload').onclick=()=>$('deploy').click();
+$('providersNav').onclick=()=>navigate('providersNav');
 $('ops').onclick = () => navigate('ops');
 $('explore').onclick = () => {
   Sources.pause();
   navigate('explore', sim.archive.includes(Explorer.current()) ? Explorer.current() : undefined);
 };
 $('termout').innerHTML =
-  '<span class="good">Relay 1.3 · Simulator ready.</span> Type <b>help</b> for commands or <b>jobs</b> to list workflows.';
+  '<span class="good">STYX 1.4.5-rc.2 · Simulator ready.</span> Type <b>help</b> for commands or <b>jobs</b> to list workflows.';
 refresh();
 demoMetrics();
 clock();
@@ -799,7 +812,7 @@ function openCommands() {
     ['logs','Open execution log'],['history','List recent runs'],['preview','Preview webhook'],
     ['start','Prepare a simulated start'],['stop','Prepare a simulated stop'],
     ...catalog.map(j=>['use '+j.id,j.name+' · '+j.host]),
-    ['monitor','Open resource monitor'],['connect','Open Sources'],['explore','Explore snapshots']
+    ['providers','Open MCP providers and journal'],['monitor','Open resource monitor'],['connect','Open Sources'],['explore','Explore snapshots']
   ];
   modal('Workspace commands','terminal','<input id="findAction" type="search" aria-label="Search commands and jobs" placeholder="Search commands, jobs or hosts" autocomplete="off"><p>Local simulator · '+esc(current.name)+' · No remote execution</p><div id="actionList"></div>');
   const input=$('findAction');

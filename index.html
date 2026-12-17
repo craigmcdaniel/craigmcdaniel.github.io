@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -54,22 +54,20 @@
     <iframe src="https://serenity-thoth-explorer.black-goose-8168.chatgpt.site/" title="Serenity interactive telemetry explorer" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:clamp(420px,75vh,850px);border:1px solid var(--line);border-radius:10px;background:var(--bg)"></iframe>
   </div>
 </section>
-<section id="relay" class="featured" aria-labelledby="relay-title" style="margin-top:24px">
-  <div id="styx" style="grid-column:1 / -1;min-width:0">
-    <p class="eyebrow">RESEARCH IN DEVELOPMENT / STYX</p>
-    <h2 id="relay-title">STYX &mdash; Cross-Domain Operations Workbench</h2>
+<section id="styx" class="featured" aria-labelledby="styx-title" style="margin-top:24px">
+  <div style="grid-column:1 / -1;min-width:0">
+    <p class="eyebrow">RESEARCH IN DEVELOPMENT / STYX 1.4.5</p>
+    <h2 id="styx-title">STYX &mdash; Cross-Domain Operations Workbench</h2>
+    <p><strong>Independent systems. Common interface. Coordinated capabilities.</strong></p>
     <h3>Beyond the MCP server</h3>
-    <p>It's easy to spin up an MCP server. But then what?</p>
-    <ol><li>MCP</li><li>???</li><li>???</li><li>???</li><li>Profit?</li></ol>
-    <p><strong>STYX explores the missing steps.</strong> How can independently developed capabilities become discoverable, accessible, coordinated and observable through a common interface for human and AI operators?</p>
-    <p>APIs, webhooks and management interfaces increasingly make real environments programmable. Advances in delegated execution, including <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI's Skydive</a>, provide inspiration for this independent research. STYX claims no parity, affiliation or integration with Skydive.</p>
-    <p>MCP is an initial interoperability mechanism, not the architectural boundary. Potential capability providers include Dagu workflows, Desktop Commander, Home Assistant and independently deployed research applications. Dynamic discovery, authorized invocation, execution history and evidence inspection are research objectives, not universal tool support today.</p>
-    <p class="status">Relay 1.3: foundational proof of concept &middot; STYX 1.4: planned genuine MCP client connectivity</p>
-    <p>The existing Relay prototype demonstrates simulated orchestration, synchronized cross-domain observations and portable evidence exploration. Observability supports operations rather than defining the workbench.</p>
-    <p class="eyebrow">INTERACTIVE DEMONSTRATION / RELAY 1.3</p>
-    <p>Explore the historical prototype below. All readings are synthetic; live infrastructure connectivity is disabled.</p>
-    <a class="button" href="relay-demo/" target="_blank" rel="noopener noreferrer">Launch Relay 1.3 demonstration &#8599;</a>
-    <iframe src="relay-demo/" title="Relay read-only synthetic snapshot explorer" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-downloads" style="display:block;width:100%;height:clamp(480px,80vh,900px);margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)"></iframe>
+    <p>It's easy to spin up an MCP server. But then what? STYX explores how independently developed capabilities can become discoverable and usable through a common interface for human and AI operators.</p>
+    <p>STYX now implements provider registration, reusable stdio and Streamable HTTP MCP connections, OAuth-based remote discovery, searchable capabilities, schema-generated parameter controls and restricted invocation. Registration, discovery and authentication do not grant execution permission. The workbench also retains simulated jobs, resource monitoring, snapshot exploration and browser-based DuckDB analytics.</p>
+    <p class="status">1.4.5-rc.2 &middot; 42 automated tests passed &middot; staged, offline and public-simulation browser acceptance passed</p>
+    <p>Local research has demonstrated independent Python MCP invocation and OAuth-authenticated discovery of 36 Desktop Commander capabilities. Remote execution remains disabled. The optional metadata-only execution journal supports provenance without retaining arguments or raw results. Multi-step orchestration is the next research milestone, not a completed feature.</p>
+    <p class="eyebrow">INTERACTIVE DEMONSTRATION / STYX</p>
+    <p>Start in Providers. Select Python Example, try <code>add</code> with 19 and 23, or run <code>system_status</code>. Explore capability schemas and the optional Advanced journal. The public demonstration uses fictional providers and synthetic data only; it cannot connect to live infrastructure, execute remote tools or download the private deployment kit.</p>
+    <a class="button" href="styx-demo/" target="_blank" rel="noopener noreferrer">Launch STYX demonstration &#8599;</a>
+    <iframe src="styx-demo/" title="STYX synthetic MCP capability workbench" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-downloads" style="display:block;width:100%;height:clamp(480px,80vh,900px);margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)"></iframe>
   </div>
 </section>
 <section id="projects"><p class="eyebrow">SELECTED WORK</p><h2>Research &amp; projects</h2><div class="grid">
@@ -82,7 +80,7 @@
   <p class="stack">Prometheus · OpenSearch · AWS · Docker · Time-series analytics</p>
   <a href="#serenity">Architecture &amp; research status ↑</a>
 </article>
-<article><p class="tag">MCP / OPERATIONS</p><h3>STYX &mdash; Cross-Domain Operations Workbench</h3><p>Research into capability discovery, authorized interaction and orchestration across independent systems. Evolved from Relay.</p><p class="status">In development &middot; Relay 1.3 proof of concept; STYX 1.4 planned</p><p class="stack">MCP &middot; Node.js &middot; DuckDB-Wasm &middot; Extensible adapters</p><a href="#styx">Research direction &amp; interactive demonstration &#8593;</a></article>
+<article><p class="tag">MCP / OPERATIONS</p><h3>STYX &mdash; Cross-Domain Operations Workbench</h3><p>Multi-provider MCP discovery, schema-driven interaction and explicitly authorized invocation, with an integrated operations and analytics workbench.</p><p class="status">1.4.5-rc.2 &middot; validated local prototype; public synthetic demo</p><p class="stack">MCP &middot; Node.js &middot; Python &middot; OAuth &middot; DuckDB-Wasm</p><a href="#styx">Explore STYX &amp; interactive demonstration &#8593;</a></article>
 <article><p class="tag">KNOWLEDGE CONTINUITY</p><h3>DERP — Rememory Protocol</h3><p>Evidence-linked technical knowledge, versioned research notes and reproducible handoffs across AI sessions.</p><p class="status">Public demonstration</p><p class="stack">Markdown · Obsidian · Git · Python</p><a href="https://github.com/craigmcdaniel/Derived-Entropic-Rememory-Protocol">Source &amp; methodology ↗</a></article>
 <article><p class="tag">MACHINE VISION</p><h3>NYAAI-DOYA — YOLO26</h3><p>Experimental ONNX output-channel selection and integration with surveillance inference systems. Selected class outputs retain the original model output.</p><p class="status">Experimental beta</p><p class="stack">YOLO26 · ONNX · DirectML · Blue Iris · CodeProject.AI</p><a href="https://github.com/craigmcdaniel/YOLO26-Surveillance">Source &amp; limitations ↗</a></article>
 <article><p class="tag">OBSERVABILITY</p><h3>THOTH Weather</h3><p>Reusable containerized observability appliance with live weather as a reference workload.</p><p class="status">Research appliance</p><p class="stack">Python · Docker Compose · Prometheus · Grafana · NWS API</p><a href="https://github.com/craigmcdaniel/weather">Explore repository ↗</a></article>

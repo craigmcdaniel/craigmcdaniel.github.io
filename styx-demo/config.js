@@ -11,8 +11,8 @@ const CONFIG = {
   inventory: [
     [
       'infinity-net',
-      'INFINITY network',
-      'INFINITY',
+      'DEMO-A network',
+      'DEMO-A',
       'network',
       [
         ['throughput', 'Network throughput', 'Mbps', 1000, 95, 75],
@@ -22,8 +22,8 @@ const CONFIG = {
     ],
     [
       'thoth-net',
-      'THOTH network',
-      'THOTH',
+      'DEMO-B network',
+      'DEMO-B',
       'network',
       [
         ['throughput', 'Network throughput', 'Mbps', 1000, 79, 53],
@@ -33,7 +33,7 @@ const CONFIG = {
     [
       'prom',
       'Prometheus',
-      'INFINITY',
+      'DEMO-A',
       'exporter',
       [
         ['gpu', 'GPU utilization', '%', 1000, 49, 42],
@@ -45,8 +45,8 @@ const CONFIG = {
     ],
     [
       'thoth',
-      'THOTH telemetry',
-      'THOTH',
+      'DEMO-B telemetry',
+      'DEMO-B',
       'telemetry',
       [
         ['cpu', 'CPU utilization', '%', 1000, 25, 16],
@@ -59,7 +59,7 @@ const CONFIG = {
     [
       'exporters',
       'Node exporters',
-      'CHARON',
+      'DEMO-C',
       'exporter',
       [
         ['disk', 'Storage I/O', 'MB/s', 2000, 39, 26],
@@ -88,11 +88,11 @@ const CONFIG = {
         ['state', 'Entity change', 'event', 0],
       ],
     ],
-    ['mqtt', 'MQTT broker', 'CHARON', 'automation', [['message', 'MQTT events', 'event', 0]]],
-    ['dagu', 'Dagu', 'INFINITY', 'workflow', [['run', 'Dagu executions', 'event', 0]]],
-    ['logs', 'Service logs', 'THOTH', 'log', [['entry', 'Application logs', 'event', 0]]],
-    ['frigate', 'Frigate', 'INFINITY', 'camera', [['motion', 'Detection metadata', 'event', 0]]],
-    ['blueiris', 'Blue Iris', 'CHARON', 'camera', [['alert', 'Alert metadata', 'event', 0]]],
+    ['mqtt', 'MQTT broker', 'DEMO-C', 'automation', [['message', 'MQTT events', 'event', 0]]],
+    ['dagu', 'Dagu', 'DEMO-A', 'workflow', [['run', 'Dagu executions', 'event', 0]]],
+    ['logs', 'Service logs', 'DEMO-B', 'log', [['entry', 'Application logs', 'event', 0]]],
+    ['frigate', 'Frigate', 'DEMO-A', 'camera', [['motion', 'Detection metadata', 'event', 0]]],
+    ['blueiris', 'Blue Iris', 'DEMO-C', 'camera', [['alert', 'Alert metadata', 'event', 0]]],
   ],
 };
 if (typeof module !== 'undefined') module.exports = CONFIG;

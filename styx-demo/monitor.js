@@ -67,12 +67,12 @@ const Monitor = (() => {
     const onJobs = activePage === 'ops';
     modeBadge(onJobs ? 'Demo jobs' : label, !onJobs && live && fresh > 0);
     if (onJobs && demoJobs()) {
-      $('metrics').setAttribute('aria-label', 'Simulated INFINITY resources');
+      $('metrics').setAttribute('aria-label', 'Simulated DEMO-A resources');
       demoMetrics();
       return;
     }
     const target = onJobs ? $('metrics') : $('monitorCards');
-    target.setAttribute('aria-label', label + ' INFINITY resources');
+    target.setAttribute('aria-label', label + ' DEMO-A resources');
     const age = (r) =>
       r.at ? (live ? Math.max(0, Math.floor(r.age / 1000)) + 's ago' : short(r.at) + ' UTC') : '';
     target.innerHTML = rows
@@ -92,7 +92,7 @@ const Monitor = (() => {
           modal(
             resources[+el.dataset.reading][1],
             r.key,
-            `<p>INFINITY · ${r.status}${r.at ? '<br>' + iso(r.at) : ''}</p>
+            `<p>DEMO-A · ${r.status}${r.at ? '<br>' + iso(r.at) : ''}</p>
      <p>${esc(r.reason || r.detail)}${!r.reason ? '<br>' + showValue(r.value, r.key) + ' ' + esc(r.unit) : ''}</p>
      <p class="mono">${r.fields.map(esc).join('<br>')}</p><p>${r.ms ? 'Source interval ' + r.ms / 1000 + 's. ' : ''}${r.key === 'network' ? 'Adapter totals can include virtual interfaces. ' : ''}${r.key === 'cpu' ? 'Idle counters need two aligned scrapes. ' : ''}</p>
      <button class="smallbutton" id="inspectSource">${onJobs ? 'View monitor' : 'Manage sources'}</button>`,
@@ -292,5 +292,6 @@ const Monitor = (() => {
   return { page, start, history: archive, disconnect, demoJobs };
 })();
 if (Sources.isolated) Monitor.history(Windows.demo(Math.floor(Date.now() / 60000) * 60000));
-navigate('explore', Windows.demo(Math.floor(Date.now() / 60000) * 60000));
-
+if (!new URLSearchParams(location.search).has('view') || new URLSearchParams(location.search).get('view') === 'providers') navigate('providersNav');
+else if (new URLSearchParams(location.search).get('view') !== 'monitor') navigate('ops');
+else if (!Sources.isolated) navigate('monitorNav');

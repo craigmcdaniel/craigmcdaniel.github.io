@@ -30,7 +30,7 @@ const CardModel = (() => {
       for (const m of s.metrics) {
         const id = s.id + '.' + m.key;
         const role = d.synthetic
-          ? s.host === 'INFINITY' && demo[id]
+          ? s.host === 'DEMO-A' && demo[id]
           : s.backend === 'Prometheus' && m.mode === 'sample' && (m.card || legacy[s.host + '.' + m.native]);
         if (!role || !Object.hasOwn(units, role) || units[role] !== m.unit) continue;
         const item = { s, m, values: new Map() };

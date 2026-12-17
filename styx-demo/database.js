@@ -92,20 +92,64 @@ const Warehouse = (() => {
       });
     await loaded;
   }
-  async function blob(src, type) {
+  async function unpack(src) {
     const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0));
     const data = await new Response(
       new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),
     ).arrayBuffer();
-    return URL.createObjectURL(new Blob([data], { type }));
+    return data;
   }
   async function build(data, selection) {
     Snapshot.validate(data);
     await load();
-    const [js, wasm] = await Promise.all([
-      blob(duckBytes[0], 'text/javascript'),
-      blob(duckBytes[1], 'application/wasm'),
-    ]);
+    const [source, binary] = await Promise.all(duckBytes.map(unpack));
+    // A file-origin worker can fail to fetch a blob created in the parent.
+    // Feed only the embedded module to the isolated worker, without network fallback.
+    const offline = location.protocol === 'file:';
+    const bootstrap = offline ? `
+      self.addEventListener('message', function receive(event) {
+        event.stopImmediatePropagation();
+        const { url, binary, port, filename } = event.data;
+        // File origins have no OPFS in Edge. Keep this worker's DB and WAL in RAM.
+        const files = new Map();
+        const directory = {
+          async getFileHandle(name) {
+            if (name !== filename && name !== filename + '.wal') throw Error('Unexpected file');
+            if (!files.has(name)) files.set(name, new Uint8Array());
+            const handle = {
+              getSize: () => files.get(name).length,
+              flush() {}, close() {},
+              truncate(size) {
+                const data = new Uint8Array(size);
+                data.set(files.get(name).subarray(0, size));
+                files.set(name, data);
+              },
+              write(bytes, {at = 0} = {}) {
+                if (at + bytes.length > this.getSize()) this.truncate(at + bytes.length);
+                files.get(name).set(bytes, at);
+                return bytes.length;
+              },
+              read(bytes, {at = 0} = {}) {
+                const data = files.get(name).subarray(at, at + bytes.length);
+                bytes.set(data);
+                return data.length;
+              }
+            };
+            return {async createSyncAccessHandle() {return handle;}};
+          }
+        };
+        navigator.storage.getDirectory = async () => directory;
+        port.onmessage = () => port.postMessage(files.get(filename));
+        self.fetch = async request => {
+          if ((request.url || request) !== url) throw Error('Unexpected offline request');
+          return new Response(binary, {headers: {'Content-Type': 'application/wasm',
+            'Content-Length': String(binary.byteLength)}});
+        };
+      }, {once:true, capture:true});
+    ` : '';
+    const js = URL.createObjectURL(new Blob([bootstrap, source], {type:'text/javascript'}));
+    const wasm = URL.createObjectURL(new Blob([binary], {type:'application/wasm'}));
+    const channel = offline ? new MessageChannel() : null;
     let worker,
       timeout,
       at = 'worker',
@@ -113,12 +157,13 @@ const Warehouse = (() => {
     const filename = 'relay-' + crypto.randomUUID() + '.duckdb';
     try {
       worker = new Worker(js);
+      if (offline) worker.postMessage({url: wasm, binary, filename, port:channel.port2}, [binary,channel.port2]);
       const db = new DuckLib.AsyncDuckDB(new DuckLib.VoidLogger(), worker);
       async function run() {
         at = 'instantiate';
         await db.instantiate(wasm);
         at = 'private browser storage';
-        root = await navigator.storage.getDirectory();
+        if (!offline) root = await navigator.storage.getDirectory();
         at = 'open';
         await db.open({ path: 'opfs://' + filename, accessMode: DuckLib.DuckDBAccessMode.READ_WRITE });
         const con = await db.connect();
@@ -133,8 +178,16 @@ const Warehouse = (() => {
         at = 'release';
         await db.open({ path: ':memory:' });
         at = 'copy';
-        const handle = await root.getFileHandle(filename);
-        const file = new Uint8Array(await (await handle.getFile()).arrayBuffer());
+        let file;
+        if (offline) {
+          file = await new Promise(resolve => {
+            channel.port1.onmessage = e => resolve(e.data);
+            channel.port1.postMessage('copy');
+          });
+        } else {
+          const handle = await root.getFileHandle(filename);
+          file = new Uint8Array(await (await handle.getFile()).arrayBuffer());
+        }
         if (String.fromCharCode(...file.slice(8, 12)) !== 'DUCK') throw Error('Database header check failed');
         at = 'reopen';
         await db.registerFileBuffer('check.duckdb', file.slice());
@@ -186,6 +239,7 @@ const Warehouse = (() => {
       throw Error(at + ' ' + (err.message || String(err)));
     } finally {
       clearTimeout(timeout);
+      channel?.port1.close();
       worker?.terminate();
       URL.revokeObjectURL(js);
       URL.revokeObjectURL(wasm);

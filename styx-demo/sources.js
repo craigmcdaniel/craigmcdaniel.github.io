@@ -2,8 +2,8 @@
 const Sources = (() => {
   const demoOnly = true;
   const isolated = Boolean(window.packageBytes) || demoOnly;
-  const reader = 'http://127.0.0.1:8787';
-  const allowed = !isolated && (location.origin === reader || location.protocol === 'https:');
+  const reader = '';
+  const allowed = false;
   const datestr = (t) => new Date(t).toISOString().slice(0, 10);
   const id = 'sourcesNav';
   let key = '',
@@ -16,7 +16,7 @@ const Sources = (() => {
     following = false;
   const real = () => $('originMode').value === 'reader';
   $('sourcesPanel').innerHTML = `
- <div class="exhead"><h2>Sources</h2><button id="deploy" class="button">${icon('package', 17)}Deploy package</button></div>
+ <div class="exhead"><h2>Sources</h2><button id="deploy" class="button" hidden disabled>${icon('package', 17)}Deploy package</button></div>
  <div class="srcgrid">
  <section class="card srcbox">
  <div class="heading">${icon('clock')}<h2>Read a time window</h2></div>
@@ -71,9 +71,9 @@ const Sources = (() => {
  <div class="card saved"><div class="panelbar"><div class="heading">${icon('history')}<h2>Session snapshots</h2></div><button class="smallbutton" id="browseFile">${icon('upload', 16)}Import JSON</button></div>
  <div id="savedRows"></div></div><p class="footnote">Export copies you want to keep. This tab retains the latest ${CONFIG.keep} snapshots until reload.</p>`;
   $('launchLine').textContent =
-    'node relay.cjs --host thoth' + (location.protocol === 'https:' ? ' --site ' + location.origin : '');
+    'Public simulation';
   $('pairNote').textContent = allowed
-    ? 'Run in your extracted package with Node.js 22+. The key stays in this tab and expires after eight hours. Pairing reads source health.'
+    ? 'Install dependencies with npm ci --ignore-scripts in the kit first. Use Node.js 22+. The key stays in this tab and expires after eight hours. Pairing reads source health.'
     : 'Start the extracted package with Node.js 22+. Open the loopback link printed in its terminal to pair. You can import a saved JSON file here without a connection.';
   $('keyRow').hidden = !allowed;
   if (demoOnly) {
@@ -137,44 +137,7 @@ const Sources = (() => {
     if ($('toggleWatch')) $('toggleWatch').textContent = 'Resume';
     refresh();
   }
-  async function get(path, secret) {
-    if (!allowed || !secret) throw Error('Open the reader on loopback to pair.');
-    const c = (inflight = new AbortController());
-    refresh();
-    const limit = setTimeout(() => c.abort(), 35000);
-    try {
-      const res = await fetch(reader + '/relay/' + path, {
-        signal: c.signal,
-        method: 'GET',
-        cache: 'no-store',
-        credentials: 'omit',
-        redirect: 'error',
-        referrerPolicy: 'no-referrer',
-        headers: { Authorization: 'Bearer ' + secret },
-      });
-      const body = await res.json();
-      if (res.status === 401 && key === secret && path !== 'status') {
-        key = '';
-        inventory = null;
-        $('inventory').innerHTML = '';
-        $('pairInput').value = '';
-        throw Error('Session expired. Restart the reader and pair again from Sources.');
-      }
-      if (!res.ok) throw Error(body.error || 'Reader unavailable');
-      return body;
-    } catch (e) {
-      throw Error(
-        e.name === 'AbortError'
-          ? 'Read stopped or timed out.'
-          : e instanceof TypeError
-            ? 'No reader response. Open the loopback link in the reader terminal and pair there.'
-            : e.message,
-      );
-    } finally {
-      clearTimeout(limit);
-      if (inflight === c) inflight = null;
-    }
-  }
+  async function get(){throw Error('Public simulation has no reader.');}
   $('pair').onclick = async () => {
     const secret = $('pairInput').value.trim();
     $('pairInput').value = '';
@@ -281,18 +244,7 @@ const Sources = (() => {
   }
   $('openWindow').onclick = () => read(false);
   $('followWindow').onclick = () => read(true);
-  $('deploy').onclick = () => {
-    modal(
-      'Deploy Relay',
-      'package',
-      `<p>Relay 1.3.0 · Portable source, static app, local reader, Docker configuration, test fixtures and documentation.</p>
-   ${window.packageBytes ? '<button class="button primary" id="saveKit">Download ZIP</button>' : document.querySelector('meta[name=release]') ? '<a class="button primary releaseLink" href="./Relay-Workbench-1.3.0.zip" download>Download ZIP</a>' : '<p>This is the unpacked application. Run <code>python tools/package.py</code> at its root to rebuild both downloads.</p>'}
-   <hr><p>On INFINITY, extract the ZIP and open <code>Start-Relay.cmd</code> with Node.js 22+ installed. Pair in the local browser tab using the temporary key printed in the terminal.</p>
-   <p>For this private HTTPS Site, use the command under Sources to authorize this origin. If the browser blocks loopback, use the local UI.</p><p>The reader starts on loopback. It queries configured sources only on request. Use Ctrl+C to stop it.</p>`,
-    );
-    if ($('saveKit'))
-      $('saveKit').onclick = () => save('Relay-Workbench-1.3.0.zip', window.packageBytes(), 'application/zip');
-  };
+  $('deploy').onclick = () => notify('The public demonstration has no deployment package.');
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && following) pause();
   });
@@ -305,6 +257,13 @@ const Sources = (() => {
     $('originMode').value = 'demo';
     refresh();
   });
+  if (!isolated && location.origin === reader) {
+    const link = document.createElement('a');
+    link.href = './providers/index.html';
+    link.className = 'button';
+    link.textContent = 'STYX providers';
+    $('deploy').before(link);
+  }
   refresh();
   return {
     pause,

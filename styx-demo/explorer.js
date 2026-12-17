@@ -1,6 +1,6 @@
 'use strict';
 const Explorer = (() => {
-  const colors = ['#50dbaf', '#73b6ff', '#ff9054', '#b597ff', '#f4ce73', '#f091d7', '#73dfea', '#a5db77'];
+  const colors = ['#50dbaf', '#73b6ff', '#73ecaa', '#b597ff', '#f4ce73', '#f091d7', '#73dfea', '#a5db77'];
   let data,
     fields,
     chosen,
@@ -348,7 +348,7 @@ const Explorer = (() => {
           }
           const lost =
             s.received < end
-              ? `<rect x="${Math.max(0, x(s.received) * 10)}" width="${1000 - Math.max(0, x(s.received) * 10)}" height="64" fill="#fc725018" stroke="none"/>`
+              ? `<rect x="${Math.max(0, x(s.received) * 10)}" width="${1000 - Math.max(0, x(s.received) * 10)}" height="64" fill="#50dc9118" stroke="none"/>`
               : '';
           return `<g stroke="${c}" fill="none">${lost}${line ? `<path d="${line}" stroke-width="1.65" vector-effect="non-scaling-stroke"/>` : ''}<path d="${dots}" stroke-linecap="round" stroke-width="${points.length > 1000 ? 1.8 : 3.5}" vector-effect="non-scaling-stroke"/></g>`;
         })

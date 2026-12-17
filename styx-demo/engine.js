@@ -10,7 +10,7 @@ const Relay = (() => {
       'Environment Snapshot',
       'All sources',
       'scan',
-      '#ff8041',
+      '#52e396',
       null,
       'Osiris',
       'Capture a synchronized slice of the environment.',
@@ -19,7 +19,7 @@ const Relay = (() => {
     [
       'bookkeeper',
       'DERP Bookkeeper',
-      'INFINITY',
+      'DEMO-A',
       'book',
       '#75b5ff',
       1,
@@ -30,7 +30,7 @@ const Relay = (() => {
     [
       'afterburner',
       'Afterburner',
-      'INFINITY',
+      'DEMO-A',
       'gauge',
       '#b399ff',
       0,
@@ -41,7 +41,7 @@ const Relay = (() => {
     [
       'grafana',
       'Grafana Snapshot',
-      'THOTH',
+      'DEMO-B',
       'camera',
       '#e79af2',
       4,
@@ -52,7 +52,7 @@ const Relay = (() => {
     [
       'stillframe',
       'Stillframe Report',
-      'THOTH',
+      'DEMO-B',
       'file',
       '#49d9bf',
       4,
@@ -63,9 +63,9 @@ const Relay = (() => {
     [
       'mqtt',
       'MQTT Bridge',
-      'CHARON',
+      'DEMO-C',
       'radio',
-      '#ffaa52',
+      '#73ecaa',
       0,
       'Home Assistant',
       'Watch sample MQTT state changes.',
@@ -74,7 +74,7 @@ const Relay = (() => {
     [
       'osiris',
       'Osiris Ingest',
-      'INFINITY',
+      'DEMO-A',
       'database',
       '#8c9bff',
       null,
@@ -85,7 +85,7 @@ const Relay = (() => {
     [
       'home',
       'HA State Check',
-      'CHARON',
+      'DEMO-C',
       'home',
       '#5fc6ee',
       2,

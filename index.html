@@ -14,7 +14,7 @@
 <section class="hero"><p class="eyebrow">INDEPENDENT RESEARCH / ENGINEERING</p><h1>Craig McDaniel</h1><p class="subtitle">Cybersecurity. Infrastructure.<br>Applied AI.</p><p class="intro">IT professional, software developer and independent researcher exploring how open-source software, commodity hardware and reproducible engineering can make sophisticated analytical capabilities accessible to individuals and small teams.</p><a class="button" href="#projects">Explore projects ↓</a><p><small><a href="https://github.com/craigmcdaniel/PCAP-Analytics#from-37858-packets-to-two-original-frames">OSIRIS &mdash; packet-level investigation &#8599;</a></small></p></section>
 <section id="styx" class="featured" aria-labelledby="styx-title" style="margin-top:24px">
   <div style="grid-column:1 / -1;min-width:0">
-    <p class="eyebrow">PUBLIC RELEASE PREPARATION / STYX 1.5.5 PREVIEW 1</p>
+    <p class="eyebrow">PUBLIC RELEASE CANDIDATE / STYX 1.5.5 PREVIEW 1</p>
     <h2 id="styx-title">STYX &mdash; Execute. Observe. Understand.</h2>
     <p class="eyebrow">YOU HAVE AN MCP SERVER. NOW WHAT?</p>
     <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;color:var(--accent);font-size:0.95rem;line-height:1.6" aria-label="Conceptual MCP setup workflow">Install an MCP server
@@ -31,13 +31,13 @@ Clone STYX &amp; set up the workbench
     +-- Compose &amp; validate workflows
     +-- Execute authorized operations
     +-- Inspect logs &amp; explore telemetry</pre>
-    <p><small>Conceptual setup flow, not shell commands. Downloadable source and installation instructions are pending release qualification.</small></p>
+    <p><small>Conceptual setup flow, not shell commands. Qualified source is now public; local setup instructions follow.</small></p>
     <h3>Why STYX?</h3>
     <p>I was frustrated by the black-box nature of interacting with MCP tools through AI. What was being executed? What was being reported? What was actually happening to the infrastructure? STYX grew out of the desire to investigate those questions independently.</p>
     <p>STYX brings capability discovery, workflow orchestration, execution history, infrastructure observability and portable analytics into one workbench. AI is optional. Desktop Commander is a current research focus, not a requirement: supported MCP providers can be registered individually, including custom-built servers.</p>
     <details style="margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
       <summary style="cursor:pointer;font-weight:700;color:var(--accent)">Security &amp; operational assurance &mdash; inspect the evidence</summary>
-      <p>STYX explores concrete security mechanisms, not merely security terminology. The following controls were inspected in the development source or supported by regression evidence; final public-release qualification is ongoing.</p>
+      <p>STYX explores concrete security mechanisms, not merely security terminology. The following controls were inspected in the development source or supported by regression evidence; the public source candidate has completed qualification.</p>
       <h4>Credential lifecycle and access boundaries</h4>
       <ul><li>192-bit randomly generated reader pairing key (24 cryptographic random bytes).</li><li>Eight-hour server-enforced expiration; renewal by restarting the reader and re-pairing, not automatic rotation.</li><li>Timing-safe bearer credential comparison, explicit origin allowlist and local host validation.</li><li>Local-only provider management; read-only telemetry endpoints with restricted parameters.</li></ul>
       <p><small>Source evidence: <code>bridge/server.cjs</code>; renewal documented in <code>docs/How-Relay-Works-1.2.md</code>.</small></p>
@@ -46,11 +46,42 @@ Clone STYX &amp; set up the workbench
       <p><small>Evidence: bridge source, orchestration and MCP regression suites. Reservation expiration and invalid OAuth state rejection have dedicated tests.</small></p>
       <h4>Engineering assurance</h4>
       <ul><li>Independent regression verification, dependency auditing, SHA-256 artifact integrity checks and crash-recovery testing.</li><li>Isolated public-release staging, synthetic fixtures and privacy sanitization.</li></ul>
-      <p><small>Evidence references will be linked to the qualified public source when available. These are implementation and engineering observations, not a security certification or a claim of unrestricted live execution.</small></p>
+      <p><small>See the <a href="https://github.com/craigmcdaniel/STYX/tree/main/qualification">published qualification evidence</a>. These are implementation and engineering observations, not a security certification or a claim of unrestricted live execution.</small></p>
     </details>
     <h3>Current limitations</h3>
     <p>The hosted preview uses synthetic data and simulated capabilities. Live workflow orchestration remains disabled; provider compatibility and authorization must be validated individually. Automatic correlation of arbitrary external execution logs with telemetry remains a research objective.</p>
-    <p class="status">1.5.5 development candidate &middot; 343 regression tests and 15 browser acceptance tests passed &middot; public distribution qualification underway</p>
+    <p class="status">1.5.5 Preview 1 &middot; public source published &middot; 345/345 independently reproduced regression tests &middot; 16/16 engineering browser acceptance checks &middot; zero automated privacy findings</p>
+    <details style="margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
+      <summary style="cursor:pointer;font-weight:700;color:var(--accent)">Get started &mdash; install and run STYX locally</summary>
+      <p>The qualified 1.5.5 Preview 1 source is now public. The hosted simulation remains the easiest way to explore STYX without installing anything. For local evaluation, use the published source checkpoint.</p>
+      <h4>1. Prerequisites and source</h4>
+      <p>Install Git, Node.js 22.13 or later with npm, and Python 3.12 for the optional example provider and packaging tools. The following commands are for Windows PowerShell.</p>
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere">git clone https://github.com/craigmcdaniel/STYX.git
+cd STYX
+git checkout 206cdaa9f2776a15c09946ceb4156887109d57c7
+npm ci
+node relay.cjs --host 127.0.0.1</pre>
+      <h4>2. Connect an MCP provider</h4>
+      <p>Open <code>http://127.0.0.1:8787/providers/index.html</code> on the same computer. Keep the reader running and use its locally displayed pairing key. Register a supported MCP provider, explicitly enable it, approve only the capabilities needed, then connect and inspect its schemas. Discovery alone does not authorize execution. Keep the reader on loopback; do not expose it to the internet. Stop the reader with Ctrl+C. Port 8787 must be available.</p>
+      <h4>3. Optional example provider and regression tests</h4>
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere">py -3.12 -m venv .venv-styx
+.\.venv-styx\Scripts\python.exe -m pip install -r examples/requirements.txt
+$env:STYX_PYTHON_EXAMPLE=(Resolve-Path .venv-styx\Scripts\python.exe).Path
+$env:RELAY_TEST_DB='1'
+npm run test:all</pre>
+      <p>Use a separate PowerShell window in the repository for these commands. The example provider offers arithmetic and status checks. Live workflow orchestration is not globally enabled. To package an offline edition, run <code>.\.venv-styx\Scripts\python.exe tools/package.py release/candidate</code>.</p>
+      <p><a href="https://github.com/craigmcdaniel/STYX/blob/main/docs/STYX-Getting-Started.md">Getting started</a> &middot; <a href="https://github.com/craigmcdaniel/STYX/blob/main/VALIDATION.md">Validation guide</a> &middot; <a href="https://github.com/craigmcdaniel/STYX/blob/main/ARCHITECTURE.md">Architecture</a></p>
+      <p><small>Source is published; tagged GitHub Release downloads are not yet available. No project-level license has been selected. Review the repository notices before reuse.</small></p>
+    </details>
+    <details style="margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
+      <summary style="cursor:pointer;font-weight:700;color:var(--accent)">Next experiment &mdash; STYX 1.5.6 builds STYX</summary>
+      <p>The next research question is whether the tool developed through human-directed, AI-executed engineering can become part of its own development process. No terminal scripts were manually executed by the project author during STYX development; implementation and qualification were delegated, with independent review and human release decisions.</p>
+      <p>In 1.5.6, the working hypothesis is that STYX can initiate its own approved local regression and packaging workflows, observe execution, and retain evidence sufficient for independent verification.</p>
+      <ol><li>Reconcile the qualified baseline and rebuild an isolated development environment.</li><li>Register a narrowly scoped development provider and validate an approved regression workflow.</li><li>Initiate real execution through STYX, not simulation.</li><li>Compare receipts, test output and artifact hashes with independent observations.</li><li>Attempt repeatable packaging while keeping the running workbench separate from the build target.</li></ol>
+      <p>Success requires actual STYX-initiated execution, attributable results and independently verifiable artifacts. Unrestricted shell access, public deployment and automatic Git pushes are outside this experiment. The development branch and checkout exist; the smoke test has not yet passed.</p>
+      <p>Branding integration and guided walkthrough review also move to 1.5.6. The published 1.5.5 baseline remains unchanged.</p>
+    </details>
+
     <h3>Interactive workbench</h3>
     <p>Explore the hosted preview without installing a server or connecting private infrastructure.</p>
     <p><a class="button" href="https://styx-155-preview-1.black-goose-8168.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch STYX Preview &#8599;</a></p>
@@ -73,7 +104,7 @@ Clone STYX &amp; set up the workbench
   </div>
 </section>
 <section id="projects"><p class="eyebrow">SELECTED WORK</p><h2>Research &amp; projects</h2><div class="grid">
-<article><p class="tag">MCP / OPERATIONS</p><h3>STYX &mdash; Execute. Observe. Understand.</h3><p>Independent capability discovery, workflow orchestration, execution logging, infrastructure observability and portable analytics.</p><p class="status">1.5.5 Preview 1 &middot; public release preparation</p><p class="stack">MCP &middot; Node.js &middot; Python &middot; OAuth &middot; DuckDB</p><a href="#styx">Explore STYX &#8593;</a></article>
+<article><p class="tag">MCP / OPERATIONS</p><h3>STYX &mdash; Execute. Observe. Understand.</h3><p>Independent capability discovery, workflow orchestration, execution logging, infrastructure observability and portable analytics.</p><p class="status">1.5.5 Preview 1 &middot; public source published</p><p class="stack">MCP &middot; Node.js &middot; Python &middot; OAuth &middot; DuckDB</p><a href="#styx">Explore STYX &#8593;</a></article>
 <article><p class="tag">NETWORK INTELLIGENCE</p><h3>OSIRIS — PCAP Analytics</h3><p>Containerized packet processing and multi-resolution investigation, with deterministic exports and original frame provenance.</p><p class="status">Validated research proof of concept</p><p class="stack">Python · TShark · DuckDB · Grafana · Elasticsearch · Kibana</p><a href="https://github.com/craigmcdaniel/PCAP-Analytics">Source &amp; evidence ↗</a></article>
 <article>
   <p class="tag">DATA EXPLORATION / ANALYTICAL ORCHESTRATION</p>

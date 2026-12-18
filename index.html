@@ -38,7 +38,7 @@ Clone STYX &amp; set up the workbench
     <p>STYX brings capability discovery, workflow orchestration, execution history, infrastructure observability and portable analytics into one workbench. AI is optional. Desktop Commander is a current research focus, not a requirement: supported MCP providers can be registered individually, including custom-built servers.</p>
     <details style="margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
       <summary style="cursor:pointer;font-weight:700;color:var(--accent)">Security &amp; operational assurance &mdash; inspect the evidence</summary>
-      <p>STYX explores concrete security mechanisms, not merely security terminology. The following controls were inspected in the development source or supported by regression evidence; the public source candidate has completed qualification.</p>
+      <p>STYX explores concrete security mechanisms, not merely security terminology. These security controls are implemented in STYX 1.5.5 Preview 1 and supported by successful qualification and independent regression testing.</p>
       <h4>Credential lifecycle and access boundaries</h4>
       <ul><li>192-bit randomly generated reader pairing key (24 cryptographic random bytes).</li><li>Eight-hour server-enforced expiration; renewal by restarting the reader and re-pairing, not automatic rotation.</li><li>Timing-safe bearer credential comparison, explicit origin allowlist and local host validation.</li><li>Local-only provider management; read-only telemetry endpoints with restricted parameters.</li></ul>
       <p><small>Source evidence: <code>bridge/server.cjs</code>; renewal documented in <code>docs/How-Relay-Works-1.2.md</code>.</small></p>

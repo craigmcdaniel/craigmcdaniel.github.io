@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STYX 1.5.5 independent evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+  --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --surface: #faf9f9;
+  --surface-bright: #ffffff;
+  --surface-dim: #f2f0f0;
+  --surface-high: #e6e6e6;
+  --on-surface: #000000;
+  --on-surface-variant: rgba(0, 0, 0, 0.55);
+  --on-surface-low: rgba(0, 0, 0, 0.08);
+  --stroke: rgba(0, 0, 0, 0.12);
+  --accent: #3186ff;     --accent-bg: #f0f5fa;
+  --positive: #008052;   --positive-bg: #eef6f0;
+  --warning: #7a5200;    --warning-bg: #f8f5ec;
+  --error: #c52824;      --error-bg: #faf1f1;
+  --data-1: #000000;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+  --data-1: #e0e0e0;
+} }
+[data-theme="dark"] {
+  color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+  --data-1: #e0e0e0;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+  margin: 0; background: var(--surface); color: var(--on-surface);
+  font: 400 17px/24px var(--ff-sans); -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+  --page-px: 16px;
+  width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+  container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+  main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 23px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 15px; line-height: 20px; font-weight: 540; margin: 0 0 4px; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; }
+strong, b { font-weight: 540; font-variation-settings: "wght" 540; }
+code { font-family: var(--ff-mono); font-size: 0.9em; background: var(--surface-dim); padding: 1px 5px; border-radius: 6px; }
+.tnum { font-variant-numeric: tabular-nums; }
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.08em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.23em;
+}
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 24px; line-height: 30px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+@container lumi (max-width: 420px) {
+  .fact { border-radius: 18px; padding: 12px 14px; }
+  .fact b { font-size: 20px; line-height: 26px; }
+}
+.lumi-card {
+  width: 100%; margin: 0;
+  background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl);
+  display: flex; flex-direction: column; gap: 0;
+}
+@container lumi (max-width: 420px) {
+  .lumi-card { border-radius: 28px; padding: 20px 16px; }
+}
+.row-item { padding: 12px 0; display: flex; flex-direction: column; gap: 4px; }
+.row-item + .row-item { border-top: 1px solid var(--on-surface-low); }
+.row-item:first-child { padding-top: 0; }
+.row-item:last-child { padding-bottom: 0; }
+.row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.row-title { font-size: 15px; line-height: 20px; font-weight: 540; }
+.row-body { font-size: 14px; line-height: 20px; color: var(--on-surface-variant); margin: 0; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+  font-size: 13px; line-height: 17px; font-weight: 540;
+  padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+  white-space: nowrap;
+}
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+.tag--warn { background: var(--warning-bg); color: var(--warning); }
+.tag--err { background: var(--error-bg); color: var(--error); }
+.tag--info { background: var(--accent-bg); color: #1957b8; box-shadow: inset 0 0 0 1px rgba(49, 134, 255, 0.2); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tag--info { color: var(--accent); box-shadow: inset 0 0 0 1px rgba(157, 210, 255, 0.22); }
+}
+[data-theme="dark"] .tag--info { color: var(--accent); box-shadow: inset 0 0 0 1px rgba(157, 210, 255, 0.22); }
+.pan-container {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+  width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 10px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; white-space: nowrap; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container lumi (max-width: 460px) {
+  th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+.steps { list-style: none; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 21px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; margin: 0; counter-increment: step; }
+.steps li::before {
+  content: counter(step); flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--surface-dim); font-size: 13px; font-weight: 540;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.dual { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@container lumi (max-width: 420px) { .dual { grid-template-columns: 1fr; } }
+.dual > div { background: var(--surface-bright); border-radius: var(--r-l); padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 20px; }
+.dual > div > .tag:first-child { margin-inline-start: -10px; margin-bottom: 8px; }
+.dual ul { padding-left: 18px; margin: 0; color: var(--on-surface-variant); }
+.dual li { margin-bottom: 6px; }
+.dual li:last-child { margin-bottom: 0; }
+.callout {
+  width: 100%; margin: 0;
+  background: var(--accent-bg); border-radius: var(--r-well); padding: 16px 18px;
+  font-size: 15px; line-height: 21px; display: flex; flex-direction: column; gap: 4px;
+}
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; color: var(--on-surface); }
+details.lumi-fold { border-top: 1px solid var(--on-surface-low); }
+details.lumi-fold:first-child { border-top: 0; }
+details.lumi-fold > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; min-height: 44px; padding: 8px 0; font-size: 15px; font-weight: 540;
+}
+details.lumi-fold > summary::-webkit-details-marker { display: none; }
+details.lumi-fold .chev { color: var(--on-surface-variant); transition: transform 150ms var(--ease); flex-shrink: 0; }
+details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+.fold-body { padding: 0 0 12px; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
+.sources { padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+  <header>
+    <h1>STYX 1.5.5 independent evaluation</h1>
+    <p class="intro">Read-only, simulation-only external review of the hosted workbench, 9-chapter guided walkthrough, portfolio, and public GitHub repository (inspected December 18, 2026).</p>
+  </header>
+
+  <section class="facts" aria-label="Evaluation summary">
+    <div class="fact"><b>11/11</b><span>Exercises completed</span></div>
+    <div class="fact"><b>0</b><span>Blocking defects</span></div>
+    <div class="fact"><b>9</b><span>UI &amp; doc quirks</span></div>
+    <div class="fact"><b>3</b><span>Sample providers</span></div>
+  </section>
+
+  <section>
+    <h2>Evaluation across required areas</h2>
+    <div class="lumi-card">
+      <div class="row-item">
+        <div class="row-head"><span class="row-title">First-time usability &amp; navigation</span><span class="tag tag--warn">Minor friction</span></div>
+        <p class="row-body">No login wall or load errors. However, <code>/</code> opens on <strong>Providers</strong> rather than <strong>Workspace</strong>, the top-right status pill shifts labels across tabs, and running <code>help</code> expands the terminal over the jobs list and nav bar.</p>
+      </div>
+      <div class="row-item">
+        <div class="row-head"><span class="row-title">Clarity of MCP concepts</span><span class="tag tag--pos">Clear</span></div>
+        <p class="row-body">Separating providers, transport (<code>stdio</code>/<code>http</code>), approval state, input schemas, and disabled remote execution makes MCP boundaries tangible—especially comparing disabled <code>list_directory</code> with simulated <code>add</code>.</p>
+      </div>
+      <div class="row-item">
+        <div class="row-head"><span class="row-title">Workflow composition &amp; validation</span><span class="tag tag--info">Solid</span></div>
+        <p class="row-body">Duplicating, editing, and revision-tracking work reliably. Invalid JSON (<code>not-json</code>) highlights red and disables <strong>Run simulation</strong>, though <strong>Validate and plan</strong> stays clickable despite the error text.</p>
+      </div>
+      <div class="row-item">
+        <div class="row-head"><span class="row-title">Execution history &amp; provenance</span><span class="tag tag--warn">Partial gap</span></div>
+        <p class="row-body">Receipts carry correlated IDs, policy version (<code>browser-simulation-v1</code>), decisions, and ordered event timelines. Expanded step JSON omits actual returned values (<code>"Online"</code>, <code>43</code>), and cancelling a run leaves the prior run displayed until clicked.</p>
+      </div>
+      <div class="row-item">
+        <div class="row-head"><span class="row-title">Observability &amp; analytics</span><span class="tag tag--info">Strong</span></div>
+        <p class="row-body">Monitor and Explorer share crisp UTC windows, and in-browser <strong>DuckDB</strong> and Pearson <strong>Correlation</strong> run cleanly with zero errors. Raw records lack inline search/sort, and <code>93 events</code> diverges unexplained from DuckDB's <code>88 records</code>.</p>
+      </div>
+      <div class="row-item">
+        <div class="row-head"><span class="row-title">Walkthrough–workbench consistency</span><span class="tag tag--warn">Minor drift</span></div>
+        <p class="row-body">All 11 exercises execute as described, but wording drifts on Workspace's missing literal <code>Simulation</code> pill, Ch 09 says "below" for cards above it, and direct access to <code>guide-print.html</code> returned <code>PERMISSION_DENIED</code>.</p>
+      </div>
+      <div class="row-item">
+        <div class="row-head"><span class="row-title">Purpose clarity without prior knowledge</span><span class="tag tag--pos">Clear</span></div>
+        <p class="row-body">Together, the portfolio and walkthrough clearly frame STYX as an AI-optional operational workbench for observing and auditing MCP tools. On its own, the workbench landing on <strong>Providers</strong> requires reading the banner to grasp the full picture.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Exercise-by-exercise results</h2>
+    <div class="pan-container">
+      <table>
+        <thead>
+          <tr><th>Ex</th><th>Task</th><th>Status</th><th>Observed result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">01</td><td>Workspace bearings</td><td><span class="tag tag--pos">Pass</span></td><td><code>help</code> output matched simulator commands; pill reads <code>Demo jobs</code>, not <code>Simulation</code>.</td></tr>
+          <tr><td class="num">02</td><td>Monitor readings</td><td><span class="tag tag--pos">Pass</span></td><td>Fixed snapshot: CPU 22.8%, Memory 13.6 GB, GPU 28.1%, Network 97.3 Mbps; rows say <code>Direct sample</code>.</td></tr>
+          <tr><td class="num">03</td><td>Explorer window</td><td><span class="tag tag--pos">Pass</span></td><td>Selected CPU metric (4→5); timeline updated; paginated 298 of 405 records (<code>13–24</code>).</td></tr>
+          <tr><td class="num">04</td><td>Local analytics</td><td><span class="tag tag--pos">Pass</span></td><td>DuckDB summarized 298 rows; Correlation returned 6 Pearson <em>r</em> pairs (e.g., 0.930 net/fridge).</td></tr>
+          <tr><td class="num">05</td><td>Capability catalog</td><td><span class="tag tag--pos">Pass</span></td><td><code>list_directory</code> disabled with schema; Python <code>add(19, 23)</code> returned <code>42</code> with receipt.</td></tr>
+          <tr><td class="num">06</td><td>Edit workflow</td><td><span class="tag tag--pos">Pass</span></td><td>Duplicated to <code>Status and sum copy</code>; edited <code>a=20</code>, expected <code>43</code>; prompted validation.</td></tr>
+          <tr><td class="num">07</td><td>Validate draft</td><td><span class="tag tag--pos">Pass</span></td><td><code>not-json</code> marked red and disabled Run; fixed to <code>43</code>, rev 3 validated.</td></tr>
+          <tr><td class="num">08</td><td>Run &amp; cancel</td><td><span class="tag tag--pos">Pass</span></td><td>Run 1 succeeded (605 ms); Run 2 cancelled cleanly with <code>status</code> succeeded, <code>sum</code> skipped.</td></tr>
+          <tr><td class="num">09</td><td>Inspect evidence</td><td><span class="tag tag--pos">Pass</span></td><td>Inspected authorization, receipt IDs, and 8-event timeline; step return values absent.</td></tr>
+          <tr><td class="num">10</td><td>Map boundaries</td><td><span class="tag tag--pos">Pass</span></td><td>Distinguished simulation, DuckDB local analysis, and proposed Dagu scheduling.</td></tr>
+          <tr><td class="num">11</td><td>Environments</td><td><span class="tag tag--pos">Pass</span></td><td>Compared hosted preview, portable ZIP, offline HTML, and disconnected local reader.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Defects and minor quirks</h2>
+    <div class="lumi-card">
+      <details class="lumi-fold" open>
+        <summary><span>Medium: Missing outputs &amp; stale detail pane</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><strong>Step outputs omitted in history:</strong> Expanded <code>status</code> and <code>sum</code> step JSON displays <code>code: "ok"</code> and receipt metadata, but not the computed values (<code>"Online"</code>, <code>43</code>).</li>
+            <li><strong>Stale selection after cancel:</strong> Cancelling Run 2 left Run 1's <code>Run succeeded</code> detail pane visible until Run 2 was clicked manually.</li>
+            <li><strong>Terminal overlap:</strong> Submitting <code>help</code> expanded the Workspace terminal downward over <strong>Demo jobs</strong> and hid the top nav bar until collapsed.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="lumi-fold">
+        <summary><span>Low: Navigation, validation &amp; labeling</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><strong>Inconsistent mode pill:</strong> Top-right flask badge reads <code>Simulation</code> (Providers, Explorer, Workflows), <code>Demo jobs</code> (Workspace), <code>Simulated</code> (Monitor), and <code>Demo</code> (Sources).</li>
+            <li><strong>Validate stays enabled on invalid JSON:</strong> Entering <code>not-json</code> disables <strong>Run simulation</strong>, but <strong>Validate and plan</strong> stays clickable despite the message saying to fix JSON first.</li>
+            <li><strong>Explorer event count mismatch:</strong> Event groups show <code>93 events</code> while DuckDB's <code>MQTT events</code> row shows <code>88 records</code> with no inline note explaining the 5-event difference.</li>
+            <li><strong>Monitor source label:</strong> Source detail rows say <code>Direct sample</code> without repeating <code>Simulated</code> or <code>Synthetic</code>.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="lumi-fold">
+        <summary><span>Cosmetic &amp; secondary resource access</span><span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><strong>Glyph &amp; nav overflow:</strong> Workspace renders a hollow box glyph (<code>▯</code>) beside <code>styx</code> and a stray up/down arrow (<code>▲▼</code>) next to <strong>Sources</strong>.</li>
+            <li><strong>Walkthrough phrasing:</strong> Ch 09 Ex 01 says "overview below" while the cards sit above it; direct navigation to <code>guide-print.html</code> returned <code>PERMISSION_DENIED</code> (<code>acceptance.html</code> and <code>walkthrough.json</code> loaded via sidebar).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Usability recommendations</h2>
+    <ol class="steps">
+      <li><span>Standardize the top-right status badge to <code>Simulation</code> on every tab and add <code>Simulated</code> context to Monitor's <code>Direct sample</code> rows.</span></li>
+      <li><span>Surface computed step output values (or assertion comparisons) inside Execution history step JSON, and auto-select the newest run on completion or cancellation.</span></li>
+      <li><span>Cap the Workspace terminal height so <code>help</code> stays scrollable without covering <strong>Demo jobs</strong> or the top nav bar; fix the <code>▯</code> prompt glyph and stray <code>▲▼</code> arrow.</span></li>
+      <li><span>Disable <strong>Validate and plan</strong> while any JSON field has a syntax error so button state matches the warning copy.</span></li>
+      <li><span>Reconcile or explain Explorer's <code>93 events</code> vs. DuckDB's <code>88 records</code> inline, and consider lightweight sort/filter controls inside Raw records.</span></li>
+      <li><span>Align Ch 09's "above/below" copy and verify public permissions on <code>guide-print.html</code> (note: GitHub currently hosts only <code>README.md</code> with no license or release artifacts yet).</span></li>
+    </ol>
+  </section>
+
+  <section class="dual">
+    <div>
+      <span class="tag tag--pos">Observed directly</span>
+      <ul>
+        <li>All 11 walkthrough exercises executed via live browser clicks and inputs.</li>
+        <li>DuckDB and Pearson Correlation dialogs built and closed without errors.</li>
+        <li>Workflow duplication, JSON validation, run success, and cancellation worked as built.</li>
+        <li>GitHub repo contains 1 branch, 3 commits, 0 releases, and <code>README.md</code> only.</li>
+      </ul>
+    </div>
+    <div>
+      <span class="tag">Assumed or unavailable</span>
+      <ul>
+        <li>5-event gap (93 vs. 88) is assumed to reflect unselected event sources; not verified in source.</li>
+        <li>Live MCP execution, local reader pairing, portable ZIP, and Dagu scheduling are unavailable here.</li>
+        <li>Portfolio claim of 343 regression / 15 browser tests was not independently re-run.</li>
+        <li>No project-level license has been granted yet in the public repository.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="callout">
+    <span class="callout-title">Overall assessment</span>
+    <p style="margin:0;">STYX 1.5.5 Preview 1 is a cohesive, trustworthy simulation preview that succeeds in making MCP discovery, validation, provenance, and local DuckDB analytics concrete for a first-time user. None of the nine quirks blocked exercise completion, and fixing step-output visibility, terminal expansion, and cross-tab label consistency would meaningfully sharpen the polish before public source release.</p>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://craigmcdaniel.github.io/#styx" target="_blank" rel="noopener noreferrer">Craig McDaniel | Technical Portfolio (#styx)</a></li>
+      <li><a href="https://styx-155-preview-1.black-goose-8168.chatgpt.site/" target="_blank" rel="noopener noreferrer">STYX 1.5.5 Preview 1 — Interactive Workbench</a></li>
+      <li><a href="https://styx-155-guided-walkthrough.black-goose-8168.chatgpt.site/#welcome" target="_blank" rel="noopener noreferrer">STYX 1.5.5 — Guided Walkthrough</a></li>
+      <li><a href="https://github.com/craigmcdaniel/STYX" target="_blank" rel="noopener noreferrer">GitHub — craigmcdaniel/STYX</a></li>
+      <li><a href="https://styx-155-guided-walkthrough.black-goose-8168.chatgpt.site/acceptance.html" target="_blank" rel="noopener noreferrer">Walkthrough Qualification / Acceptance Report</a> &amp; <a href="https://styx-155-guided-walkthrough.black-goose-8168.chatgpt.site/walkthrough.json" target="_blank" rel="noopener noreferrer">walkthrough.json</a></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

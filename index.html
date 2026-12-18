@@ -16,11 +16,30 @@
   <div style="grid-column:1 / -1;min-width:0">
     <p class="eyebrow">PUBLIC RELEASE PREPARATION / STYX 1.5.5 PREVIEW 1</p>
     <h2 id="styx-title">STYX &mdash; Execute. Observe. Understand.</h2>
-    <p>STYX is an independent operational workbench for capability discovery, workflow orchestration, execution logging, infrastructure observability and portable analytics. AI is an optional participant, not an operational dependency.</p>
-    <p>Discover capabilities, compose workflows, inspect execution history and investigate infrastructure behavior through an integrated operations and analytics environment.</p>
+    <p class="eyebrow">YOU HAVE AN MCP SERVER. NOW WHAT?</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;color:var(--accent);font-size:0.95rem;line-height:1.6" aria-label="Conceptual MCP setup workflow">Install an MCP server
+    |
+    +-- Desktop Commander
+    +-- An existing MCP provider
+    +-- Your own home-rolled server
+    |
+    v
+Clone STYX &amp; set up the workbench
+    |
+    +-- Register provider
+    +-- Discover capabilities
+    +-- Compose &amp; validate workflows
+    +-- Execute authorized operations
+    +-- Inspect logs &amp; explore telemetry</pre>
+    <p><small>Conceptual setup flow, not shell commands. Downloadable source and installation instructions are pending release qualification.</small></p>
+    <h3>Why STYX?</h3>
+    <p>I was frustrated by the black-box nature of interacting with MCP tools through AI. What was being executed? What was being reported? What was actually happening to the infrastructure? STYX grew out of the desire to investigate those questions independently.</p>
+    <p>STYX brings capability discovery, workflow orchestration, execution history, infrastructure observability and portable analytics into one workbench. AI is optional. Desktop Commander is a current research focus, not a requirement: supported MCP providers can be registered individually, including custom-built servers.</p>
+    <h3>Current limitations</h3>
+    <p>The hosted preview uses synthetic data and simulated capabilities. Live workflow orchestration remains disabled; provider compatibility and authorization must be validated individually. Automatic correlation of arbitrary external execution logs with telemetry remains a research objective.</p>
     <p class="status">1.5.5 development candidate &middot; 343 regression tests and 15 browser acceptance tests passed &middot; public distribution qualification underway</p>
     <h3>Interactive workbench</h3>
-    <p>Explore the hosted STYX 1.5.5 Preview 1 workbench using synthetic data and simulated capabilities. Unrestricted live execution is not enabled.</p>
+    <p>Explore the hosted preview without installing a server or connecting private infrastructure.</p>
     <p><a class="button" href="https://styx-155-preview-1.black-goose-8168.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch STYX Preview &#8599;</a></p>
     <iframe src="https://styx-155-preview-1.black-goose-8168.chatgpt.site/" title="STYX 1.5.5 interactive workbench" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-downloads" style="display:block;width:100%;height:clamp(480px,75vh,850px);border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:16px 0"></iframe>
     <h3>Interactive learning companion</h3>

@@ -35,6 +35,19 @@ Clone STYX &amp; set up the workbench
     <h3>Why STYX?</h3>
     <p>I was frustrated by the black-box nature of interacting with MCP tools through AI. What was being executed? What was being reported? What was actually happening to the infrastructure? STYX grew out of the desire to investigate those questions independently.</p>
     <p>STYX brings capability discovery, workflow orchestration, execution history, infrastructure observability and portable analytics into one workbench. AI is optional. Desktop Commander is a current research focus, not a requirement: supported MCP providers can be registered individually, including custom-built servers.</p>
+    <details style="margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">
+      <summary style="cursor:pointer;font-weight:700;color:var(--accent)">Security &amp; operational assurance &mdash; inspect the evidence</summary>
+      <p>STYX explores concrete security mechanisms, not merely security terminology. The following controls were inspected in the development source or supported by regression evidence; final public-release qualification is ongoing.</p>
+      <h4>Credential lifecycle and access boundaries</h4>
+      <ul><li>192-bit randomly generated reader pairing key (24 cryptographic random bytes).</li><li>Eight-hour server-enforced expiration; renewal by restarting the reader and re-pairing, not automatic rotation.</li><li>Timing-safe bearer credential comparison, explicit origin allowlist and local host validation.</li><li>Local-only provider management; read-only telemetry endpoints with restricted parameters.</li></ul>
+      <p><small>Source evidence: <code>bridge/server.cjs</code>; renewal documented in <code>docs/How-Relay-Works-1.2.md</code>.</small></p>
+      <h4>Request and execution safeguards</h4>
+      <ul><li>Provider-management request size limits, concurrent-read rejection and resource-path validation.</li><li>Anti-framing, MIME-sniffing and referrer protections; no-store sensitive responses.</li><li>Schema-validated workflows, bounded MCP messages and strict UTF-8 validation.</li><li>Durable execution reservations, correlated receipts and simulation/live-execution separation.</li></ul>
+      <p><small>Evidence: bridge source, orchestration and MCP regression suites. Reservation expiration and invalid OAuth state rejection have dedicated tests.</small></p>
+      <h4>Engineering assurance</h4>
+      <ul><li>Independent regression verification, dependency auditing, SHA-256 artifact integrity checks and crash-recovery testing.</li><li>Isolated public-release staging, synthetic fixtures and privacy sanitization.</li></ul>
+      <p><small>Evidence references will be linked to the qualified public source when available. These are implementation and engineering observations, not a security certification or a claim of unrestricted live execution.</small></p>
+    </details>
     <h3>Current limitations</h3>
     <p>The hosted preview uses synthetic data and simulated capabilities. Live workflow orchestration remains disabled; provider compatibility and authorization must be validated individually. Automatic correlation of arbitrary external execution logs with telemetry remains a research objective.</p>
     <p class="status">1.5.5 development candidate &middot; 343 regression tests and 15 browser acceptance tests passed &middot; public distribution qualification underway</p>

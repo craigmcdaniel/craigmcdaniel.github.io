@@ -11,8 +11,65 @@
 <body>
 <header><nav class="wrap"><a class="brand" href="#top">CM / Portfolio</a><div><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="https://github.com/craigmcdaniel">GitHub ↗</a></div></nav></header>
 <main id="top" class="wrap">
-<section class="hero"><p class="eyebrow">INDEPENDENT RESEARCH / ENGINEERING</p><h1>Craig McDaniel</h1><p class="subtitle">Cybersecurity. Infrastructure.<br>Applied AI.</p><p class="intro">IT professional, software developer and independent researcher exploring how open-source software, commodity hardware and reproducible engineering can make sophisticated analytical capabilities accessible to individuals and small teams.</p><a class="button" href="#projects">Explore projects ↓</a><p><small><a href="https://github.com/craigmcdaniel/PCAP-Analytics#from-37858-packets-to-two-original-frames">OSIRIS &mdash; packet-level investigation &#8599;</a></small></p></section>
-<section id="styx" class="featured" aria-labelledby="styx-title" style="margin-top:24px">
+<section class="hero"><p class="eyebrow">INDEPENDENT RESEARCH / ENGINEERING</p><h1>Craig McDaniel</h1><p class="subtitle">Cybersecurity. Infrastructure.<br>Applied AI.</p><p class="intro">IT professional, software developer and independent researcher exploring how open-source software, commodity hardware and reproducible engineering can make sophisticated analytical capabilities accessible to individuals and small teams.</p><a class="button" href="#projects">Explore projects ↓</a><p><small><a href="#osiris">OSIRIS &mdash; featured project ↓</a></small></p></section>
+<section id="osiris" class="osiris-feature" aria-labelledby="osiris-title">
+  <div class="osiris-hero">
+    <div class="osiris-copy">
+      <p class="eyebrow">01 / FEATURED PROJECT / NETWORK INTELLIGENCE</p>
+      <h2 id="osiris-title">OSIRIS <span>PCAP Analytics</span></h2>
+      <p class="osiris-lead">From a packet capture to an investigation you can trace back to the original frame.</p>
+      <p>OSIRIS turns offline captures into structured, time-aligned evidence. The container-first processor preserves source provenance and produces data for historical queries, visualization and further analysis.</p>
+      <p class="status">Container release 0.1.0 &middot; Python &middot; Docker &middot; DuckDB</p>
+      <div class="osiris-actions">
+        <a class="button" href="#osiris-evidence">Explore the evidence ↓</a>
+        <a class="osiris-link" href="https://osiris-explorer-workbench.black-goose-8168.chatgpt.site/" target="_blank" rel="noopener noreferrer">Open Explorer preview ↗</a>
+      </div>
+    </div>
+    <figure class="osiris-emblem">
+      <img src="assets/osiris-emblem.webp" alt="OSIRIS emblem with a cyan wireframe crown, scales and a shark" width="800" height="800">
+    </figure>
+  </div>
+  <section id="osiris-evidence" class="osiris-evidence" aria-labelledby="evidence-title">
+    <p class="eyebrow">INVESTIGATION / EVIDENCE</p>
+    <h3 id="evidence-title">Follow the packets</h3>
+    <div class="osiris-metrics">
+      <div><strong>71,497</strong><span>packets processed</span></div>
+      <div><strong>1,201</strong><span>one-second buckets queried</span></div>
+      <div><strong>~4.6 s</strong><span>observed local processing time</span></div>
+    </div>
+    <p>In a local qualification run, a classic PCAP was processed and its source hash checked. Frame timestamps and lengths were checked against the source, including frames 2 and 71,497. The historical API queried the resulting data with DuckDB in memory. These results describe that run.</p>
+    <details class="osiris-details">
+      <summary>Walk through an earlier frame-level investigation</summary>
+      <p>The earlier CPAI investigation narrowed a 37,858-packet capture to one HTTP transaction. The request and response were frames 17168 and 17171, 12.017 ms apart. The original timestamps were checked in Wireshark.</p>
+      <p><a href="https://raw.githubusercontent.com/craigmcdaniel/PCAP-Analytics/8a7caff977e8701da440bf067ec0c4c2199b071b/docs/screenshots/08-wireshark-verification.png" target="_blank" rel="noopener noreferrer">Inspect the Wireshark verification ↗</a> &middot; <a href="https://github.com/craigmcdaniel/PCAP-Analytics#from-37858-packets-to-two-original-frames">Read the original investigation ↗</a></p>
+    </details>
+    <details class="osiris-details">
+      <summary>How the containers fit together</summary>
+      <ol>
+        <li><strong>Process.</strong> The Python container reads the capture and writes normalized records with source references.</li>
+        <li><strong>Query.</strong> The historical API uses DuckDB to query the derived data at time-window resolution.</li>
+        <li><strong>Explore.</strong> A separate interface presents results. OpenSearch export and deployment are integration paths with their own validation requirements.</li>
+      </ol>
+      <p><a href="https://github.com/craigmcdaniel/PCAP-Analytics">Browse the public research source ↗</a></p>
+    </details>
+  </section>
+  <section id="serenity" class="osiris-serenity" aria-labelledby="serenity-title">
+    <p class="eyebrow">COMPANION / SERENITY</p>
+    <h3 id="serenity-title">Serenity &mdash; Telemetry &amp; Analytics Explorer</h3>
+    <p>Serenity is the reporting and exploration side of the architecture. It is designed to turn verified, time-bounded datasets into charts, event details and exports while showing their coverage and provenance.</p>
+    <div class="serenity-roles">
+      <div><h4>OSIRIS prepares</h4><p>Processes captures, normalizes records and preserves links to source evidence.</p></div>
+      <div><h4>Serenity presents</h4><p>Lets an analyst select a time window, inspect results and review the reporting context.</p></div>
+      <div><h4>OpenSearch indexes</h4><p>Provides the proposed searchable projection for on-demand reporting. The architecture also describes an opt-in continuous mode.</p></div>
+    </div>
+    <p class="status">Functional interface prototype &middot; OpenSearch lifecycle and recovery design documented</p>
+    <p><a href="https://serenity-thoth-explorer.black-goose-8168.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch Serenity preview ↗</a> &middot; <a href="Serenity-OpenSearch-Architecture.pdf" target="_blank" rel="noopener noreferrer">Read the architecture (PDF) ↗</a></p>
+  </section>
+</section>
+
+<details id="styx" class="portfolio-disclosure">
+  <summary><span><span class="eyebrow">02 / OPERATIONS WORKBENCH</span><strong>STYX &mdash; Execute. Observe. Understand.</strong></span><span class="disclosure-hint">Expand project</span></summary>
+<section class="featured" aria-labelledby="styx-title" style="margin-top:24px">
   <div style="grid-column:1 / -1;min-width:0">
     <p class="eyebrow">PUBLIC RELEASE CANDIDATE / STYX 1.5.5 PREVIEW 1</p>
     <h2 id="styx-title">STYX &mdash; Execute. Observe. Understand.</h2>
@@ -103,18 +160,10 @@ npm run test:all</pre>
     <a class="button" href="https://github.com/craigmcdaniel/STYX" target="_blank" rel="noopener noreferrer">Explore STYX on GitHub &#8599;</a>
   </div>
 </section>
-<section id="serenity" class="featured" aria-labelledby="serenity-title" style="margin-top:24px">
-  <div style="grid-column:1 / -1;min-width:0">
-    <p class="eyebrow">RESEARCH / SERENITY</p>
-    <h2 id="serenity-title">Serenity &mdash; Telemetry &amp; Analytics Explorer</h2>
-    <p>Import, select and validate telemetry, then explore analytical results. Osiris remains the independent processing engine.</p>
-    <p class="status">Functional interface prototype &middot; Real telemetry demonstrated</p>
-    <p><a href="https://serenity-thoth-explorer.black-goose-8168.chatgpt.site/" target="_blank" rel="noopener noreferrer">Launch Serenity &#8599;</a> &middot; <a href="Serenity-OpenSearch-Architecture.pdf" target="_blank" rel="noopener noreferrer">Read technical architecture (PDF) &#8599;</a></p>
-  </div>
-</section>
+</details>
 <section id="projects"><p class="eyebrow">SELECTED WORK</p><h2>Research &amp; projects</h2><div class="grid">
+<article><p class="tag">NETWORK INTELLIGENCE</p><h3>OSIRIS — PCAP Analytics</h3><p>Containerized packet processing and multi-resolution investigation, with deterministic exports and original frame provenance.</p><p class="status">Container release 0.1.0 · locally qualified</p><p class="stack">Python · TShark · DuckDB · Grafana · Elasticsearch · Kibana</p><a href="#osiris">Explore OSIRIS ↑</a></article>
 <article><p class="tag">MCP / OPERATIONS</p><h3>STYX &mdash; Execute. Observe. Understand.</h3><p>Independent capability discovery, workflow orchestration, execution logging, infrastructure observability and portable analytics.</p><p class="status">1.5.5 Preview 1 &middot; public source published</p><p class="stack">MCP &middot; Node.js &middot; Python &middot; OAuth &middot; DuckDB</p><a href="#styx">Explore STYX &#8593;</a></article>
-<article><p class="tag">NETWORK INTELLIGENCE</p><h3>OSIRIS — PCAP Analytics</h3><p>Containerized packet processing and multi-resolution investigation, with deterministic exports and original frame provenance.</p><p class="status">Validated research proof of concept</p><p class="stack">Python · TShark · DuckDB · Grafana · Elasticsearch · Kibana</p><a href="https://github.com/craigmcdaniel/PCAP-Analytics">Source &amp; evidence ↗</a></article>
 <article>
   <p class="tag">DATA EXPLORATION / ANALYTICAL ORCHESTRATION</p>
   <h3>SERENITY — Telemetry &amp; Analytics Explorer</h3>
@@ -131,4 +180,11 @@ npm run test:all</pre>
 </div></section>
 <section id="approach" class="approach"><p class="eyebrow">ENGINEERING APPROACH</p><h2>Persistent evidence.<br>Ephemeral infrastructure.<br>On-demand intelligence.</h2><p>Human-directed architecture, AI-assisted development, version-controlled research, empirical acceptance tests and documented handoffs. Git is the authoritative engineering record. Observed results are distinguished from hypotheses and future milestones.</p><a href="https://github.com/craigmcdaniel">View GitHub profile ↗</a></section>
 </main><footer class="wrap">Craig McDaniel · Independent technical portfolio <span>Earth, Alpha Quadrant.</span></footer>
+<script>
+function revealProject() {
+  if (location.hash === '#styx') document.getElementById('styx').open = true;
+}
+window.addEventListener('hashchange', revealProject);
+revealProject();
+</script>
 </body></html>

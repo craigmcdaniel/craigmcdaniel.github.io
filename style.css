@@ -7,12 +7,15 @@
 .osiris-copy h2 span{display:block;font-size:clamp(1.05rem,2.5vw,1.65rem);font-weight:550;letter-spacing:0;color:var(--osiris-cyan);margin-top:.4em}
 .osiris-copy .eyebrow,.osiris-feature .eyebrow,.osiris-feature .status{color:var(--osiris-cyan)}
 .osiris-lead{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.4;color:var(--osiris-ink);font-weight:620}
-.osiris-emblem{max-width:410px;justify-self:center;width:100%;position:relative}
+.osiris-emblem{max-width:220px;justify-self:center;width:100%;position:relative}
 .osiris-emblem img{display:block;border:0;border-radius:12px;box-shadow:0 0 44px #16b8c51a}
 .osiris-actions{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:16px}
 .osiris-actions .button{background:var(--osiris-cyan);color:#071620;margin:0}
 .osiris-actions .button:hover{background:#fff}
 .osiris-link{color:var(--osiris-cyan);font-weight:650}
+.osiris-walkthrough-link{border:1px solid var(--osiris-cyan);border-radius:999px;padding:9px 14px;text-decoration:none;transition:background .18s ease,color .18s ease}
+.osiris-walkthrough-link:hover{background:var(--osiris-cyan);color:#071620}
+.osiris-walkthrough-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .osiris-evidence,.osiris-serenity{border-top:1px solid var(--osiris-line);margin-top:clamp(25px,4vw,42px);padding-top:clamp(18px,3vw,30px);scroll-margin-top:20px}
 .osiris-feature h3{color:var(--osiris-ink);font-size:clamp(1.45rem,3vw,2rem)}
 .osiris-metrics,.serenity-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
@@ -34,5 +37,5 @@
 .portfolio-disclosure[open] .disclosure-hint{font-size:0}
 .portfolio-disclosure[open] .disclosure-hint::after{content:"Collapse project";font-size:.85rem}
 .portfolio-disclosure>.featured{border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
-@media(max-width:760px){.osiris-hero{grid-template-columns:1fr}.osiris-emblem{max-width:320px}.osiris-metrics,.serenity-roles{grid-template-columns:1fr}.portfolio-disclosure>summary{align-items:flex-start;flex-direction:column;gap:5px}}
+@media(max-width:760px){.osiris-hero{grid-template-columns:1fr}.osiris-emblem{max-width:150px}.osiris-metrics,.serenity-roles{grid-template-columns:1fr}.portfolio-disclosure>summary{align-items:flex-start;flex-direction:column;gap:5px}}
 @media(prefers-reduced-motion:no-preference){.osiris-emblem img{transition:box-shadow .25s ease}.osiris-emblem img:hover{box-shadow:0 0 48px #16b8c53d}}

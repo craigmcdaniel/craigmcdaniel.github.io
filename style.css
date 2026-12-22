@@ -39,3 +39,38 @@
 .portfolio-disclosure>.featured{border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
 @media(max-width:760px){.osiris-hero{grid-template-columns:1fr}.osiris-emblem{max-width:150px}.osiris-metrics,.serenity-roles{grid-template-columns:1fr}.portfolio-disclosure>summary{align-items:flex-start;flex-direction:column;gap:5px}}
 @media(prefers-reduced-motion:no-preference){.osiris-emblem img{transition:box-shadow .25s ease}.osiris-emblem img:hover{box-shadow:0 0 48px #16b8c53d}}
+
+/* Wireframe portrait hero */
+.hero-wireframe {
+  min-height:clamp(460px,48vw,590px);
+  margin-top:24px;
+  padding:clamp(24px,4vw,48px);
+  display:flex;align-items:center;
+  border:1px solid #294b58;border-radius:18px;overflow:hidden;
+  background-color:#08121d;
+  background-image:linear-gradient(90deg,#08121df5 0%,#08121dd9 32%,#08121d20 55%,transparent 70%),url("assets/yoda-wireframe.svg");
+  background-position:center,right center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  box-shadow:0 18px 55px #0005;
+}
+.hero-wireframe .hero-copy{width:46%;position:relative;z-index:1}
+.hero-wireframe h1{font-size:clamp(2.1rem,4.2vw,4.1rem);line-height:1.04;margin:0 0 20px;color:#edfff8;text-wrap:balance;text-shadow:0 2px 24px #08121d}
+.hero-wireframe .eyebrow{line-height:1.5;color:#80ded4}
+.hero-wireframe .subtitle{font-size:clamp(1.2rem,2.3vw,2rem)}
+.hero-wireframe .intro{font-size:clamp(.92rem,1.3vw,1.06rem);line-height:1.55}
+.hero-wireframe .button{background:#80ded4}
+@media(max-width:760px){
+  .hero-wireframe{
+    display:block;min-height:0;
+    padding:min(76.4vw,420px) 22px 20px;
+    background-image:url("assets/yoda-wireframe-mobile.svg");
+    background-position:top center;background-size:auto min(76.4vw,420px);
+    background-color:#08121d;
+  }
+  .hero-wireframe .hero-copy{width:100%}
+  .hero-wireframe h1{font-size:clamp(2rem,8vw,3.4rem);text-wrap:initial}
+}
+@media(max-width:399px){
+  .hero-wireframe{padding-top:calc(85vw - 34px);background-size:auto calc(85vw - 34px)}
+}

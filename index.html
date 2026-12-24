@@ -174,11 +174,32 @@ npm run test:all</pre>
   <a href="#serenity">Architecture &amp; research status ↑</a>
 </article>
 
-<article><p class="tag">KNOWLEDGE CONTINUITY</p><h3>DERP — Rememory Protocol</h3><p>Evidence-linked technical knowledge, versioned research notes and reproducible handoffs across AI sessions.</p><p class="status">Public demonstration</p><p class="stack">Markdown · Obsidian · Git · Python</p><a href="https://github.com/craigmcdaniel/Derived-Entropic-Rememory-Protocol">Source &amp; methodology ↗</a></article>
+<article><p class="tag">KNOWLEDGE CONTINUITY</p><h3>DERP — Rememory Protocol</h3><p>Evidence-linked technical knowledge, versioned research notes and reproducible handoffs across AI sessions.</p><p class="status">Public demonstration</p><p class="stack">Markdown · Obsidian · Git · Python</p><a href="#local-memory-boundary">Local memory integration notes ↓</a> &middot; <a href="https://github.com/craigmcdaniel/Derived-Entropic-Rememory-Protocol">Source &amp; methodology ↗</a></article>
 <article><p class="tag">MACHINE VISION</p><h3>NYAAI-DOYA — YOLO26</h3><p>Experimental ONNX output-channel selection and integration with surveillance inference systems. Selected class outputs retain the original model output.</p><p class="status">Experimental beta</p><p class="stack">YOLO26 · ONNX · DirectML · Blue Iris · CodeProject.AI</p><a href="https://github.com/craigmcdaniel/YOLO26-Surveillance">Source &amp; limitations ↗</a></article>
 <article><p class="tag">OBSERVABILITY</p><h3>THOTH Weather</h3><p>Reusable containerized observability appliance with live weather as a reference workload.</p><p class="status">Research appliance</p><p class="stack">Python · Docker Compose · Prometheus · Grafana · NWS API</p><a href="https://github.com/craigmcdaniel/weather">Explore repository ↗</a></article>
 <article><p class="tag">HUMAN–AI INTERACTION</p><h3>Commander Activity Light</h3><p>Physical activity feedback for remote AI tooling, using local process and log observation with a supervised lighting worker.</p><p class="status">Hardware-specific prototype</p><p class="stack">Python · Windows · Desktop Commander · iCUE SDK</p><a href="https://github.com/craigmcdaniel/Commander-Activity-Light">Source &amp; validation ↗</a></article>
 </div></section>
+<section id="local-memory-boundary" class="approach" aria-labelledby="memory-boundary-title">
+  <p class="eyebrow">ENGINEERING NOTE / KNOWLEDGE CONTINUITY</p>
+  <h2 id="memory-boundary-title">Hindsight and the local processing boundary</h2>
+  <p>A local memory service can be reachable from an AI-assisted workflow while the results still travel through a remote connector. The location of the service alone does not determine where the data is processed.</p>
+  <details class="osiris-details">
+    <summary>What the connection test established</summary>
+    <p>A remote desktop connector ran a read-only connectivity check on a lab workstation. The workstation reached the local Hindsight service over the LAN. An MCP session initialized successfully and returned its tool list through the connector to the chat.</p>
+    <p>The check confirmed connectivity and capability discovery. It did not retrieve memory contents or establish a direct, built-in ChatGPT connection to Hindsight. Tool-list output crossed the connector boundary.</p>
+  </details>
+  <details class="osiris-details">
+    <summary>How a local-only workflow could work</summary>
+    <ol>
+      <li><strong>Run locally.</strong> A local worker or Dagu workflow connects to Hindsight using an MCP client on the trusted network.</li>
+      <li><strong>Limit the operation.</strong> Discover the available tools, then allow only the specific recall operations and banks needed for the task. Keep credentials in the local environment.</li>
+      <li><strong>Keep results local.</strong> Write results to a local destination with appropriate access controls. Send nothing to a remote model or connector unless that transfer is explicitly intended.</li>
+      <li><strong>Verify the boundary.</strong> Review the worker configuration, network destinations and logs using a synthetic query before relying on the workflow for private material.</li>
+    </ol>
+    <p>This local-only worker is a proposed follow-up. It has not yet been implemented or validated. If a remote assistant needs a result, review and minimize the content before sharing it.</p>
+  </details>
+  <p class="status">Connectivity and MCP discovery verified &middot; Local-only execution and verification on the backlog</p>
+</section>
 <section id="approach" class="approach"><p class="eyebrow">ENGINEERING APPROACH</p><h2>Persistent evidence.<br>Ephemeral infrastructure.<br>On-demand intelligence.</h2><p>Human-directed architecture, AI-assisted development, version-controlled research, empirical acceptance tests and documented handoffs. Git is the authoritative engineering record. Observed results are distinguished from hypotheses and future milestones.</p><a href="https://github.com/craigmcdaniel">View GitHub profile ↗</a></section>
 </main><footer class="wrap">Craig McDaniel · Independent technical portfolio <span>Earth, Alpha Quadrant.</span></footer>
 <script>
